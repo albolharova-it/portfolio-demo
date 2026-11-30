@@ -49,6 +49,9 @@ Controls і docs (Storybook: `npm run storybook`).
   Стани: default, hover, focus, disabled з `disabledReason`.
 - `TextField` — поле з `label`, `hint`, `error`. Стани: default,
   hover, focus, disabled з `disabledReason`, помилка.
+- `TextArea` — багаторядкове поле: `label`, `hint`, `error`,
+  `maxChars` (лічильник «0 / 1000», мʼякий ліміт). Стани як у
+  `TextField`; лічильник понад ліміт — `danger`.
 - `WorkCard` — картка кейсу: обкладинка, номер, назва, тип, `href`.
   Стани: default, hover, focus, disabled з `disabledReason`.
 - `Nav` — навігація; `current` позначає поточний пункт. Стани:

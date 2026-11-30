@@ -4,6 +4,7 @@ import photo from "@/assets/photo.jpg";
 import { Button } from "@/components/Button";
 import { Nav } from "@/components/Nav";
 import { WorkCard } from "@/components/WorkCard";
+import { ContactForm } from "./contact-form";
 
 /** Shared section container: page width and side gutters (see CLAUDE.md, «Розкладка»). */
 const container = "mx-auto w-full max-w-page px-6 md:px-8";
@@ -328,37 +329,42 @@ const contactLinks = [
 function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="bg-accent text-canvas">
-      <div className={`${container} flex flex-col gap-6 py-8`}>
-        <h2 id="contact-title" className="text-heading">
-          Contact
-        </h2>
-        <p className="max-w-text">Open to full-time, project and remote work.</p>
-        <a
-          href="mailto:al.malovanets@gmail.com"
-          className={
-            "self-start rounded-control text-lead underline underline-offset-4 " +
-            "outline-canvas focus-visible:outline-2 focus-visible:outline-offset-2"
-          }
-        >
-          al.malovanets@gmail.com
-        </a>
-        <ul className="flex flex-wrap gap-x-6">
-          {contactLinks.map((l) => (
-            <li key={l.label}>
-              <a
-                href={l.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={
-                  "inline-block rounded-control py-2 uppercase underline-offset-4 hover:underline " +
-                  "outline-canvas focus-visible:outline-2 focus-visible:outline-offset-2"
-                }
-              >
-                {l.label} ↗
-              </a>
-            </li>
-          ))}
-        </ul>
+      <div className={`${container} grid gap-8 py-8 lg:grid-cols-2`}>
+        <div className="flex flex-col gap-6">
+          <h2 id="contact-title" className="text-heading">
+            Contact
+          </h2>
+          <p className="max-w-text">Open to full-time, project and remote work.</p>
+          <a
+            href="mailto:al.malovanets@gmail.com"
+            className={
+              "self-start rounded-control text-lead underline underline-offset-4 " +
+              "outline-canvas focus-visible:outline-2 focus-visible:outline-offset-2"
+            }
+          >
+            al.malovanets@gmail.com
+          </a>
+          <ul className="flex flex-wrap gap-x-6">
+            {contactLinks.map((l) => (
+              <li key={l.label}>
+                <a
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={
+                    "inline-block rounded-control py-2 uppercase underline-offset-4 hover:underline " +
+                    "outline-canvas focus-visible:outline-2 focus-visible:outline-offset-2"
+                  }
+                >
+                  {l.label} ↗
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="w-full max-w-text rounded-card bg-canvas p-6 text-ink">
+          <ContactForm />
+        </div>
       </div>
     </section>
   );
