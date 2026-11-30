@@ -67,6 +67,7 @@ Controls і docs (Storybook: `npm run storybook`).
 
 ## Посилання
 - План сайту: [PLAN.md](PLAN.md)
+- Опис головної (секції, id, поведінка на 375/768/1024/1440): [docs/homepage.md](docs/homepage.md)
 - Сайт: https://portfolio-demo-delta-lime.vercel.app
 - Storybook: https://portfolio-demo-delta-lime.vercel.app/storybook
 - Токени: `app/globals.css` (`@theme`); огляд — Storybook,
