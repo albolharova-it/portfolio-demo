@@ -40,6 +40,10 @@
   --aspect-*: initial;
   --aspect-cover: 4 / 3; /* work cover */
   --aspect-portrait: 7 / 6; /* portrait photo */
+
+  /* Layout — page widths (max-w-page, max-w-text); breakpoints stay Tailwind's: md 768, lg 1024, xl 1280 */
+  --container-page: 80rem; /* content width of every section */
+  --container-text: 36rem; /* readable line length for text blocks */
 }
 
 /* inline: the font variable from next/font is set on <html> in the app and on a wrapper in Storybook */

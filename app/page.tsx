@@ -4,6 +4,9 @@ import photo from "@/assets/photo.jpg";
 import { Button } from "@/components/Button";
 import { Nav } from "@/components/Nav";
 
+/** Shared section container: page width and side gutters (see CLAUDE.md, «Розкладка»). */
+const container = "mx-auto w-full max-w-page px-6 md:px-8";
+
 const cases = [
   { number: "01", title: "Lasunka", type: "website + app", href: "#lasunka" },
   { number: "02", title: "BalanceFIT", type: "mobile app", href: "#balancefit" },
@@ -91,7 +94,7 @@ const caseStudies = [
 
 function CaseStudy({ id, number, title, meta, summary, problem }: (typeof caseStudies)[number]) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="flex max-w-xl flex-col gap-4">
+    <section id={id} aria-labelledby={`${id}-title`} className="flex max-w-text flex-col gap-4">
       <p className="text-body">{number}</p>
       <div className="flex flex-col gap-2">
         <h2 id={`${id}-title`} className="text-heading">
@@ -112,7 +115,7 @@ function CaseStudy({ id, number, title, meta, summary, problem }: (typeof caseSt
 
 function Cases() {
   return (
-    <div className="mx-auto grid w-full max-w-7xl gap-8 px-6 py-8 md:grid-cols-2 md:px-8">
+    <div className={`${container} grid gap-8 py-8 md:grid-cols-2`}>
       {caseStudies.map((c) => (
         <CaseStudy key={c.id} {...c} />
       ))}
@@ -132,12 +135,12 @@ function HowIWork() {
     <section
       id="process"
       aria-labelledby="process-title"
-      className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-6 py-8 md:px-8"
+      className={`${container} flex flex-col gap-6 py-8`}
     >
       <h2 id="process-title" className="text-heading">
         How I work
       </h2>
-      <ol className="grid gap-6 md:grid-cols-4">
+      <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {processSteps.map((step, i) => (
           <li key={step.title} className="flex flex-col gap-3 rounded-card bg-surface p-6">
             <span className="text-caption text-ink-muted">0{i + 1}</span>
@@ -232,7 +235,7 @@ function About() {
     <section
       id="about"
       aria-labelledby="about-title"
-      className="mx-auto grid w-full max-w-7xl gap-8 px-6 py-8 md:grid-cols-3 md:px-8"
+      className={`${container} grid gap-8 py-8 md:grid-cols-2 lg:grid-cols-3`}
     >
       <div className="flex flex-col gap-6 rounded-card bg-surface p-6 md:self-start">
         <h2 id="about-title" className="text-heading">
@@ -262,7 +265,7 @@ function About() {
         <Timeline entries={education} />
       </div>
 
-      <div className="flex flex-col gap-8">
+      <div className="grid content-start gap-8 md:col-span-2 md:grid-cols-2 lg:col-span-1 lg:grid-cols-1">
         <LabeledList label="Skills" items={skills} />
         <LabeledList label="Tools" items={tools} />
       </div>
@@ -278,12 +281,12 @@ const contactLinks = [
 
 function Contact() {
   return (
-    <footer id="contact" aria-labelledby="contact-title" className="bg-accent text-canvas">
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-6 py-8 md:px-8">
+    <section id="contact" aria-labelledby="contact-title" className="bg-accent text-canvas">
+      <div className={`${container} flex flex-col gap-6 py-8`}>
         <h2 id="contact-title" className="text-heading">
           Contact
         </h2>
-        <p className="max-w-xl">Open to full-time, project and remote work.</p>
+        <p className="max-w-text">Open to full-time, project and remote work.</p>
         <a
           href="mailto:al.malovanets@gmail.com"
           className={
@@ -311,6 +314,36 @@ function Contact() {
           ))}
         </ul>
       </div>
+    </section>
+  );
+}
+
+/** Site footer: copyright, channels and a way back to the top. */
+function Footer() {
+  const link =
+    "rounded-control underline-offset-4 hover:underline " +
+    "outline-canvas focus-visible:outline-2 focus-visible:outline-offset-2";
+  return (
+    <footer className="border-t border-ink-muted bg-accent text-canvas">
+      <div
+        className={`${container} flex flex-col gap-4 py-6 text-caption md:flex-row md:flex-wrap md:items-center md:justify-between`}
+      >
+        <p>© 2026 Alina Bolharova</p>
+        <ul className="flex flex-wrap gap-6 uppercase">
+          {contactLinks.map((l) => (
+            <li key={l.label}>
+              <a href={l.href} target="_blank" rel="noopener noreferrer" className={link}>
+                {l.label} ↗
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href="#top" className={link}>
+              Back to top ↑
+            </a>
+          </li>
+        </ul>
+      </div>
     </footer>
   );
 }
@@ -329,28 +362,31 @@ function Ticker() {
 export default function Home() {
   return (
     <>
-      <header className="mx-auto flex w-full max-w-7xl flex-wrap items-center gap-6 px-6 py-8 md:px-8">
+      <header id="top" className={`${container} flex flex-wrap items-center gap-x-4 gap-y-4 py-6 md:gap-x-6`}>
         <Link
           href="/"
-          className="mr-auto rounded-control text-display outline-accent focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="order-1 mr-auto rounded-control text-lead outline-accent focus-visible:outline-2 focus-visible:outline-offset-2"
         >
-          Alina Bolharova (UI/UX Designer)
+          Alina Bolharova
         </Link>
-        <Nav
-          items={[
-            { label: "Work", href: "#work" },
-            { label: "About", href: "#about" },
-            { label: "Contact", href: "#contact" },
-          ]}
-        />
-        <Button size="sm" href="/cv.pdf" download>
-          Download CV ↓
-        </Button>
+        <div className="order-3 w-full lg:order-2 lg:w-auto">
+          <Nav
+            items={[
+              { label: "Work", href: "#work" },
+              { label: "About", href: "#about" },
+              { label: "Contact", href: "#contact" },
+            ]}
+          />
+        </div>
+        <div className="order-2 lg:order-3">
+          <Button size="sm" href="/cv.pdf" download>
+            <span className="sr-only md:not-sr-only">Download </span>CV ↓
+          </Button>
+        </div>
       </header>
 
-      <main className="mx-auto grid w-full max-w-7xl flex-1 items-start gap-8 px-6 pb-8 md:grid-cols-2 md:px-8">
-        <section id="intro" aria-labelledby="intro-title" className="flex max-w-xl flex-col gap-6">
-          <p className="text-body">01 About me</p>
+      <main className={`${container} grid flex-1 items-start gap-8 pb-8 lg:grid-cols-2`}>
+        <section id="intro" aria-labelledby="intro-title" className="flex max-w-text flex-col gap-6">
           <div className="flex flex-col gap-3">
             <h1 id="intro-title" className="text-heading">
               UI/UX designer for brands that sell online: a clear catalog, a simple cart, a fast checkout.
@@ -384,6 +420,7 @@ export default function Home() {
       <HowIWork />
       <About />
       <Contact />
+      <Footer />
     </>
   );
 }
