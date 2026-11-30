@@ -98,7 +98,7 @@ export default function Home() {
             { label: "Contact", href: "#contact" },
           ]}
         />
-        <Button size="sm" disabled disabledReason="CV coming soon" hideReason>
+        <Button size="sm" href="/cv.pdf" download>
           Download CV ↓
         </Button>
       </header>
