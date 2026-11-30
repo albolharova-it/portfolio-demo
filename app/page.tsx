@@ -362,6 +362,15 @@ function Ticker() {
 export default function Home() {
   return (
     <>
+      <a
+        href="#content"
+        className={
+          "sr-only rounded-control bg-accent px-4 py-2 text-canvas outline-accent " +
+          "focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus-visible:outline-2 focus-visible:outline-offset-2"
+        }
+      >
+        Skip to content
+      </a>
       <header id="top" className={`${container} flex flex-wrap items-center gap-x-4 gap-y-4 py-6 md:gap-x-6`}>
         <Link
           href="/"
@@ -385,41 +394,43 @@ export default function Home() {
         </div>
       </header>
 
-      <main className={`${container} grid flex-1 items-start gap-8 pb-8 lg:grid-cols-2`}>
-        <section id="intro" aria-labelledby="intro-title" className="flex max-w-text flex-col gap-6">
-          <div className="flex flex-col gap-3">
-            <h1 id="intro-title" className="text-heading">
-              UI/UX designer for brands that sell online: a clear catalog, a simple cart, a fast checkout.
-            </h1>
-            <p className="text-caption text-ink-muted">
-              UI/UX Designer · Warsaw · Open to full-time, project and remote work.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-4">
-            <Button variant="primary" href="#lasunka">
-              View Lasunka case
-            </Button>
-            <Button href="#contact">Contact me</Button>
-          </div>
-          <Image
-            src={photo}
-            alt="Alina Bolharova"
-            sizes="(min-width: 768px) 36rem, 100vw"
-            className="aspect-portrait w-full max-w-md rounded-card bg-surface object-cover"
-            loading="eager"
-          />
-        </section>
+      <main id="content" tabIndex={-1} className="flex flex-1 flex-col outline-none">
+        <div className={`${container} grid items-start gap-8 pb-8 lg:grid-cols-2`}>
+          <section id="intro" aria-labelledby="intro-title" className="flex max-w-text flex-col gap-6">
+            <div className="flex flex-col gap-3">
+              <h1 id="intro-title" className="text-heading">
+                UI/UX designer for brands that sell online: a clear catalog, a simple cart, a fast checkout.
+              </h1>
+              <p className="text-caption text-ink-muted">
+                UI/UX Designer · Warsaw · Open to full-time, project and remote work.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-4">
+              <Button variant="primary" href="#lasunka">
+                View Lasunka case
+              </Button>
+              <Button href="#contact">Contact me</Button>
+            </div>
+            <Image
+              src={photo}
+              alt="Alina Bolharova"
+              sizes="(min-width: 768px) 36rem, 100vw"
+              className="aspect-portrait w-full max-w-md rounded-card bg-surface object-cover"
+              loading="eager"
+            />
+          </section>
 
-        <div id="work" className="grid">
-          <SelectedWork />
+          <div id="work" className="grid">
+            <SelectedWork />
+          </div>
         </div>
-      </main>
 
-      <Ticker />
-      <Cases />
-      <HowIWork />
-      <About />
-      <Contact />
+        <Ticker />
+        <Cases />
+        <HowIWork />
+        <About />
+        <Contact />
+      </main>
       <Footer />
     </>
   );

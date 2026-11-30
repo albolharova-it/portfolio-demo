@@ -11,8 +11,9 @@ export type NavProps = {
   label?: string;
 };
 
+/* inline-block py-2: tap target at least 24px high (WCAG 2.2, 2.5.8) */
 const link =
-  "uppercase underline-offset-4 transition-colors hover:underline " +
+  "inline-block py-2 uppercase underline-offset-4 transition-colors hover:underline " +
   "rounded-control outline-accent focus-visible:outline-2 focus-visible:outline-offset-2";
 
 /**
