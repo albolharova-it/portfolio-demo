@@ -8,6 +8,7 @@ type Args = {
   size: "md" | "sm";
   disabled: boolean;
   disabledReason: string;
+  hideReason: boolean;
 };
 
 const meta = {
@@ -28,6 +29,7 @@ const meta = {
 - \`href\` — якщо є, рендериться посилання; без нього \`<button>\` з \`onClick\` і \`type\` (за замовчуванням \`button\`).
 - \`download\` — разом з \`href\`: посилання завантажує файл (наприклад, CV).
 - \`disabled\` — вимикає кнопку; тоді обовʼязковий \`disabledReason\`, текст-пояснення поруч.
+- \`hideReason\` — разом з \`disabled\`: пояснення не видно на екрані, воно лишається для екранних читачів і як підказка при наведенні. Виняток із правила «пояснення поруч», лише коли для тексту немає місця (кнопка CV у шапці).
 
 **Варіанти й стани.** primary: заливка \`accent\`, текст \`canvas\`; hover: заливка \`ink-muted\`. secondary: межа \`ink-muted\`, текст \`accent\`; hover: заливка \`accent\`, текст \`canvas\`. focus: контур \`accent\` з відступом. disabled: текст і межа \`ink-muted\` (у primary ще фон \`surface\`) і пояснення \`text-caption\` поруч.
 
@@ -56,6 +58,7 @@ import { Button } from "@/components/Button";
     size: { control: "select", options: ["md", "sm"] },
     disabled: { control: "boolean" },
     disabledReason: { control: "text", description: "Пояснення поруч з вимкненою кнопкою" },
+    hideReason: { control: "boolean", description: "Сховати пояснення з екрана (лишається підказкою й для екранних читачів)" },
   },
   args: {
     children: "View Lasunka case",
@@ -63,10 +66,11 @@ import { Button } from "@/components/Button";
     size: "md",
     disabled: false,
     disabledReason: "Case study is being written",
+    hideReason: false,
   },
-  render: ({ children, variant, size, disabled, disabledReason }) =>
+  render: ({ children, variant, size, disabled, disabledReason, hideReason }) =>
     disabled ? (
-      <Button variant={variant} size={size} disabled disabledReason={disabledReason}>
+      <Button variant={variant} size={size} disabled disabledReason={disabledReason} hideReason={hideReason}>
         {children}
       </Button>
     ) : (

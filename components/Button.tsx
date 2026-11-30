@@ -29,6 +29,11 @@ type Disabled = Common & {
   disabled: true;
   /** Shown next to a disabled button: tells why it can't be used. */
   disabledReason: string;
+  /**
+   * Hide the reason visually (it stays for screen readers and as a tooltip on hover).
+   * Exception to the "reason next to disabled" rule — use only when the layout has no room.
+   */
+  hideReason?: boolean;
   href?: string;
 };
 
@@ -71,11 +76,12 @@ export function Button(props: ButtonProps) {
           type="button"
           disabled
           aria-describedby={reasonId}
+          title={props.hideReason ? props.disabledReason : undefined}
           className={`${base} ${sizes[size]} ${disabledStyle[variant]}`}
         >
           {children}
         </button>
-        <span id={reasonId} className="text-caption text-ink-muted">
+        <span id={reasonId} className={props.hideReason ? "sr-only" : "text-caption text-ink-muted"}>
           {props.disabledReason}
         </span>
       </span>
