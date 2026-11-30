@@ -52,15 +52,15 @@
 - `h1`: «UI/UX designer for brands that sell online: a clear catalog, a simple cart, a fast checkout.»
 - Під ним: «UI/UX Designer · Warsaw · Open to full-time, project and remote work.»
 - Кнопки: «View Lasunka case» (primary, `#lasunka`) і «Contact me» (secondary, `#contact`).
-- Фото — переноситься в «Про мене» (див. відкрите питання в PLAN.md); якщо лишається, то `aspect-portrait`, `rounded-card`.
+- Фото на першому екрані немає — воно у картці «Про мене» (секція 7).
 
-**Система.** `Button` (одна primary на зону), `text-heading` для `h1` (або `text-display` — тоді імʼя в шапці точно не конкурує), `text-caption text-ink-muted` для рядка під ним. Надпис «01 About me» над `h1` прибрати.
+**Система.** `Button` (одна primary на зону), `h1` — `text-heading` на 375, `text-display` з 768, `text-caption text-ink-muted` для рядка під ним. Надпис «01 About me» над `h1` прибрати.
 
 | Ширина | Поведінка |
 |---|---|
-| 375 | Одна колонка: `h1` → рядок → кнопки (переносяться, кожна на всю ширину, якщо не влазять) → фото. |
+| 375 | Одна колонка: `h1` → рядок → кнопки одна під одною на всю ширину. Під першим екраном — зміст робіт. |
 | 768 | Одна колонка, кнопки в один рядок. |
-| 1024 | Дві колонки (`lg:grid-cols-2`): текст ліворуч, зміст робіт (секція 3) праворуч. |
+| 1024 | Дві колонки (`lg:grid-cols-2`): текст ліворуч по центру висоти кола, зміст робіт (секція 3) праворуч. |
 | 1440 | Як 1024; `h1` не ширший за `max-w-text`. |
 
 ## 3. Зміст робіт — `work`
@@ -116,7 +116,7 @@
 
 ## 7. Про мене — `about`
 
-**Зміст.** Картка «About (me)»: 2 речення про себе, Location — Warsaw, Poland; Role — UI/UX Designer; Languages — Ukrainian (native), English (B2), Polish (upper-intermediate); кнопка «Download CV ↓». Таймлайн Experience (Freelance UI/UX Designer, 2025 – now; Client experience and management, 2022 – now) і Education (IT School, Frusia.pro, GoIT, Uman National University of Horticulture). Списки Skills і Tools.
+**Зміст.** Картка «About (me)»: фото (`aspect-portrait`), 2 речення про себе, Location — Warsaw, Poland; Role — UI/UX Designer; Languages — Ukrainian (native), English (B2), Polish (upper-intermediate); кнопка «Download CV ↓». Таймлайн Experience (Freelance UI/UX Designer, 2025 – now; Client experience and management, 2022 – now) і Education (IT School, Frusia.pro, GoIT, Uman National University of Horticulture). Списки Skills і Tools.
 
 **Система.** Картка `rounded-card bg-surface`, `Button` secondary, лінія таймлайну `bg-line` (декор), точки `bg-accent`.
 

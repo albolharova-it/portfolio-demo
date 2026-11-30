@@ -238,6 +238,12 @@ function About() {
       className={`${container} grid gap-8 py-8 md:grid-cols-2 lg:grid-cols-3`}
     >
       <div className="flex flex-col gap-6 rounded-card bg-surface p-6 md:self-start">
+        <Image
+          src={photo}
+          alt="Alina Bolharova"
+          sizes="(min-width: 1024px) 26rem, (min-width: 768px) 50vw, 100vw"
+          className="aspect-portrait w-full rounded-card object-cover"
+        />
         <h2 id="about-title" className="text-heading">
           About (me)
         </h2>
@@ -396,28 +402,21 @@ export default function Home() {
 
       <main id="content" tabIndex={-1} className="flex flex-1 flex-col outline-none">
         <div className={`${container} grid items-start gap-8 pb-8 lg:grid-cols-2`}>
-          <section id="intro" aria-labelledby="intro-title" className="flex max-w-text flex-col gap-6">
+          <section id="intro" aria-labelledby="intro-title" className="flex max-w-text flex-col gap-6 lg:self-center">
             <div className="flex flex-col gap-3">
-              <h1 id="intro-title" className="text-heading">
+              <h1 id="intro-title" className="text-heading md:text-display">
                 UI/UX designer for brands that sell online: a clear catalog, a simple cart, a fast checkout.
               </h1>
               <p className="text-caption text-ink-muted">
                 UI/UX Designer · Warsaw · Open to full-time, project and remote work.
               </p>
             </div>
-            <div className="flex flex-wrap gap-4">
+            <div className="grid gap-4 md:flex md:flex-wrap">
               <Button variant="primary" href="#lasunka">
                 View Lasunka case
               </Button>
               <Button href="#contact">Contact me</Button>
             </div>
-            <Image
-              src={photo}
-              alt="Alina Bolharova"
-              sizes="(min-width: 768px) 36rem, 100vw"
-              className="aspect-portrait w-full max-w-md rounded-card bg-surface object-cover"
-              loading="eager"
-            />
           </section>
 
           <div id="work" className="grid">
