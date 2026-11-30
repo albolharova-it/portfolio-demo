@@ -89,7 +89,16 @@ const caseStudies = [
     title: "Lasunka — website + app",
     meta: "Concept redesign",
     summary: "There was no online ordering. The redesign makes an order possible in 3–4 steps.",
+    contextLabel: "Problem",
     problem: "The order button was hard to find, there was too much information and no clear hierarchy.",
+    did: [
+      "UX analysis of usability and navigation",
+      "A faster, simpler ordering flow",
+      "Wireframes and high-fidelity UI",
+      "Visual style and design system",
+      "Responsive layouts and a Figma prototype",
+    ],
+    focus: ["UX research", "User flow", "Wireframes", "UI design", "Prototyping", "Design system", "Responsive design"],
   },
   {
     id: "balancefit",
@@ -97,11 +106,20 @@ const caseStudies = [
     title: "BalanceFIT — mobile app",
     meta: "Concept · Solo project",
     summary: "Onboarding in 3–4 steps leads to a personal plan.",
-    problem: null,
+    contextLabel: "About",
+    problem: "A fitness and nutrition app that helps people follow personal workout programs and keep healthy habits.",
+    did: [
+      "Research of user needs and key scenarios",
+      "User flows and information architecture",
+      "Wireframes and interactive prototypes",
+      "The complete mobile UI and design system",
+      "Key screens: workouts, progress tracking, personal plans",
+    ],
+    focus: ["UX research", "Information architecture", "User flow", "Wireframes", "UI design", "Mobile design"],
   },
 ];
 
-function CaseStudy({ id, number, title, meta, summary, problem }: (typeof caseStudies)[number]) {
+function CaseStudy({ id, number, title, meta, summary, contextLabel, problem, did, focus }: (typeof caseStudies)[number]) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="flex max-w-text flex-col gap-4">
       <p className="text-body">{number}</p>
@@ -112,12 +130,25 @@ function CaseStudy({ id, number, title, meta, summary, problem }: (typeof caseSt
         <p className="text-caption uppercase text-ink-muted">{meta}</p>
       </div>
       <p className="text-lead">{summary}</p>
-      {problem && (
-        <p>
-          <span className="text-ink-muted">Problem: </span>
-          {problem}
-        </p>
-      )}
+      <p>
+        <span className="text-ink-muted">{contextLabel}: </span>
+        {problem}
+      </p>
+      <div className="flex flex-col gap-3 border-t border-line pt-4">
+        <h3 className="text-caption uppercase text-ink-muted">What I did</h3>
+        <ul className="flex flex-col gap-2">
+          {did.map((item) => (
+            <li key={item} className="flex gap-3">
+              <span aria-hidden="true" className="mt-2 size-2 shrink-0 rounded-full bg-accent" />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <p className="text-caption uppercase text-ink-muted">
+        <span className="sr-only">Focus: </span>
+        {focus.join(" · ")} · Figma
+      </p>
     </section>
   );
 }

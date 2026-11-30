@@ -89,8 +89,8 @@
 ## 5. Кейси — `lasunka`, `balancefit`
 
 **Зміст.**
-- 01 «Lasunka — website + app», «Concept redesign». «There was no online ordering. The redesign makes an order possible in 3–4 steps.» Problem: «The order button was hard to find, there was too much information and no clear hierarchy.» Далі — «було / стало», коли будуть скріни.
-- 02 «BalanceFIT — mobile app», «Concept · Solo project». «Onboarding in 3–4 steps leads to a personal plan.»
+- 01 «Lasunka — website + app», «Concept redesign». «There was no online ordering. The redesign makes an order possible in 3–4 steps.» Problem: «The order button was hard to find, there was too much information and no clear hierarchy.» What I did (5 пунктів з CV) і фокус (UX research · User flow · … · Figma). Далі — «було / стало», коли будуть скріни.
+- 02 «BalanceFIT — mobile app», «Concept · Solo project». «Onboarding in 3–4 steps leads to a personal plan.» About: fitness and nutrition app… What I did (5 пунктів з CV) і фокус.
 
 **Система.** `text-heading` для назви, `text-caption uppercase text-ink-muted` для типу, `text-lead` для підсумку.
 
