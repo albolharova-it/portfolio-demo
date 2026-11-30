@@ -154,6 +154,128 @@ function HowIWork() {
   );
 }
 
+type TimelineEntry = { period: string; title: string; text: string };
+
+const experience: TimelineEntry[] = [
+  {
+    period: "2025 – now",
+    title: "Freelance UI/UX Designer",
+    text: "Websites and mobile apps for clients and personal projects: UX research, user flows, wireframes, UI, prototypes and design systems.",
+  },
+  {
+    period: "2022 – now",
+    title: "Client experience and management",
+    text: "From administrator to salon and clinic director: team and client management, social media, daily operations.",
+  },
+];
+
+const education: TimelineEntry[] = [
+  { period: "2026", title: "IT School", text: "UI/UX Engineering" },
+  { period: "2026", title: "Frusia.pro", text: "UI/UX Design" },
+  { period: "2025 – 2026", title: "GoIT", text: "UI/UX Design" },
+  { period: "2018 – 2021", title: "Uman National University of Horticulture", text: "University degree" },
+];
+
+const facts = [
+  { label: "Location", value: "Warsaw, Poland" },
+  { label: "Role", value: "UI/UX Designer" },
+  { label: "Languages", value: "Ukrainian (native), English (B2), Polish (upper-intermediate)" },
+];
+
+const skills = [
+  "UX research and analysis",
+  "User flows and information architecture",
+  "Wireframing and prototyping",
+  "UI design",
+  "Design systems and components",
+  "Responsive and mobile design",
+  "Usability testing",
+];
+
+const tools = ["Figma", "FigJam", "Figma AI", "ChatGPT / Claude", "Adobe Photoshop", "Adobe Illustrator"];
+
+function Timeline({ entries }: { entries: TimelineEntry[] }) {
+  return (
+    <ol className="flex flex-col">
+      {entries.map((e) => (
+        <li key={e.title} className="flex gap-4">
+          <span aria-hidden="true" className="flex flex-col items-center">
+            <span className="mt-2 size-2 rounded-full bg-accent" />
+            <span className="w-px flex-1 bg-line" />
+          </span>
+          <div className="flex flex-col gap-2 pb-6">
+            <span className="text-caption text-ink-muted">{e.period}</span>
+            <span className="uppercase text-accent">{e.title}</span>
+            <p>{e.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function LabeledList({ label, items }: { label: string; items: string[] }) {
+  return (
+    <div className="flex flex-col gap-3">
+      <h3 className="text-lead">{label}</h3>
+      <ul className="flex flex-col gap-2 text-caption uppercase">
+        {items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function About() {
+  return (
+    <section
+      id="about"
+      aria-labelledby="about-title"
+      className="mx-auto grid w-full max-w-7xl gap-8 px-6 py-8 md:grid-cols-3 md:px-8"
+    >
+      <div className="flex flex-col gap-6 rounded-card bg-surface p-6 md:self-start">
+        <h2 id="about-title" className="text-heading">
+          About (me)
+        </h2>
+        <p>
+          UI/UX designer with a year of hands-on work on websites and mobile apps, from research to a design system in
+          Figma. Years in client experience taught me to listen to people and work closely with teams.
+        </p>
+        <dl className="flex flex-col gap-3 border-t border-line pt-4">
+          {facts.map((f) => (
+            <div key={f.label} className="flex flex-col gap-2">
+              <dt className="text-caption uppercase text-ink-muted">{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <Button href="/cv.pdf" download>
+          Download CV ↓
+        </Button>
+      </div>
+
+      <div className="flex flex-col gap-4">
+        <h3 className="text-lead">Experience</h3>
+        <Timeline entries={experience} />
+        <h3 className="text-lead">Education</h3>
+        <Timeline entries={education} />
+      </div>
+
+      <div className="flex flex-col gap-8">
+        <LabeledList label="Skills" items={skills} />
+        <LabeledList label="Tools" items={tools} />
+      </div>
+    </section>
+  );
+}
+
+const contactLinks = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/alina-bolharova-32a329404" },
+  { label: "Behance", href: "https://www.behance.net/81f51941" },
+  { label: "Telegram", href: "https://t.me/alinabolharova" },
+];
+
 function Contact() {
   return (
     <footer id="contact" aria-labelledby="contact-title" className="bg-accent text-canvas">
@@ -171,6 +293,23 @@ function Contact() {
         >
           al.malovanets@gmail.com
         </a>
+        <ul className="flex flex-wrap gap-6">
+          {contactLinks.map((l) => (
+            <li key={l.label}>
+              <a
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={
+                  "rounded-control uppercase underline-offset-4 hover:underline " +
+                  "outline-canvas focus-visible:outline-2 focus-visible:outline-offset-2"
+                }
+              >
+                {l.label} ↗
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </footer>
   );
@@ -210,7 +349,7 @@ export default function Home() {
       </header>
 
       <main className="mx-auto grid w-full max-w-7xl flex-1 items-start gap-8 px-6 pb-8 md:grid-cols-2 md:px-8">
-        <section id="about" aria-labelledby="intro-title" className="flex max-w-xl flex-col gap-6">
+        <section id="intro" aria-labelledby="intro-title" className="flex max-w-xl flex-col gap-6">
           <p className="text-body">01 About me</p>
           <div className="flex flex-col gap-3">
             <h1 id="intro-title" className="text-heading">
@@ -243,6 +382,7 @@ export default function Home() {
       <Ticker />
       <Cases />
       <HowIWork />
+      <About />
       <Contact />
     </>
   );
