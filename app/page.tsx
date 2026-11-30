@@ -70,6 +70,78 @@ function SelectedWork() {
   );
 }
 
+const caseStudies = [
+  {
+    id: "lasunka",
+    number: "01",
+    title: "Lasunka — website + app",
+    meta: "Concept redesign",
+    summary: "There was no online ordering. The redesign makes an order possible in 3–4 steps.",
+    problem: "The order button was hard to find, there was too much information and no clear hierarchy.",
+  },
+  {
+    id: "balancefit",
+    number: "02",
+    title: "BalanceFIT — mobile app",
+    meta: "Concept · Solo project",
+    summary: "Onboarding in 3–4 steps leads to a personal plan.",
+    problem: null,
+  },
+];
+
+function CaseStudy({ id, number, title, meta, summary, problem }: (typeof caseStudies)[number]) {
+  return (
+    <section id={id} aria-labelledby={`${id}-title`} className="flex max-w-xl flex-col gap-4">
+      <p className="text-body">{number}</p>
+      <div className="flex flex-col gap-2">
+        <h2 id={`${id}-title`} className="text-heading">
+          {title}
+        </h2>
+        <p className="text-caption uppercase text-ink-muted">{meta}</p>
+      </div>
+      <p className="text-lead">{summary}</p>
+      {problem && (
+        <p>
+          <span className="text-ink-muted">Problem: </span>
+          {problem}
+        </p>
+      )}
+    </section>
+  );
+}
+
+function Cases() {
+  return (
+    <div className="mx-auto grid w-full max-w-7xl gap-8 px-6 py-8 md:grid-cols-2 md:px-8">
+      {caseStudies.map((c) => (
+        <CaseStudy key={c.id} {...c} />
+      ))}
+    </div>
+  );
+}
+
+function Contact() {
+  return (
+    <footer id="contact" aria-labelledby="contact-title" className="bg-accent text-canvas">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-6 py-8 md:px-8">
+        <h2 id="contact-title" className="text-heading">
+          Contact
+        </h2>
+        <p className="max-w-xl">Open to full-time, project and remote work.</p>
+        <a
+          href="mailto:al.malovanets@gmail.com"
+          className={
+            "self-start rounded-control text-lead underline underline-offset-4 " +
+            "outline-canvas focus-visible:outline-2 focus-visible:outline-offset-2"
+          }
+        >
+          al.malovanets@gmail.com
+        </a>
+      </div>
+    </footer>
+  );
+}
+
 function Ticker() {
   const line = tags.join(" · ");
   return (
@@ -135,6 +207,8 @@ export default function Home() {
       </main>
 
       <Ticker />
+      <Cases />
+      <Contact />
     </>
   );
 }
