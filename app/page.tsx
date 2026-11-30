@@ -120,6 +120,40 @@ function Cases() {
   );
 }
 
+const processSteps = [
+  { title: "Analysis", text: "What blocks the purchase.", output: "User flow" },
+  { title: "Path to order", text: "Fewest steps to checkout.", output: "Wireframes" },
+  { title: "Hierarchy", text: "One clear main action.", output: "Layouts" },
+  { title: "UI kit", text: "Consistent, ready for dev.", output: "Figma UI kit" },
+];
+
+function HowIWork() {
+  return (
+    <section
+      id="process"
+      aria-labelledby="process-title"
+      className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-6 py-8 md:px-8"
+    >
+      <h2 id="process-title" className="text-heading">
+        How I work
+      </h2>
+      <ol className="grid gap-6 md:grid-cols-4">
+        {processSteps.map((step, i) => (
+          <li key={step.title} className="flex flex-col gap-3 rounded-card bg-surface p-6">
+            <span className="text-caption text-ink-muted">0{i + 1}</span>
+            <h3 className="text-lead">{step.title}</h3>
+            <p>{step.text}</p>
+            <p className="mt-auto self-start rounded-control bg-accent px-3 py-2 text-caption text-canvas">
+              <span className="sr-only">Output: </span>
+              {step.output}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 function Contact() {
   return (
     <footer id="contact" aria-labelledby="contact-title" className="bg-accent text-canvas">
@@ -208,6 +242,7 @@ export default function Home() {
 
       <Ticker />
       <Cases />
+      <HowIWork />
       <Contact />
     </>
   );
