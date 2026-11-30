@@ -342,7 +342,7 @@ function Contact() {
         >
           al.malovanets@gmail.com
         </a>
-        <ul className="flex flex-wrap gap-6">
+        <ul className="flex flex-wrap gap-x-6">
           {contactLinks.map((l) => (
             <li key={l.label}>
               <a
@@ -350,7 +350,7 @@ function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={
-                  "rounded-control uppercase underline-offset-4 hover:underline " +
+                  "inline-block rounded-control py-2 uppercase underline-offset-4 hover:underline " +
                   "outline-canvas focus-visible:outline-2 focus-visible:outline-offset-2"
                 }
               >
@@ -367,15 +367,15 @@ function Contact() {
 /** Site footer: copyright, channels and a way back to the top. */
 function Footer() {
   const link =
-    "rounded-control underline-offset-4 hover:underline " +
+    "inline-block rounded-control py-2 underline-offset-4 hover:underline " +
     "outline-canvas focus-visible:outline-2 focus-visible:outline-offset-2";
   return (
     <footer className="border-t border-ink-muted bg-accent text-canvas">
       <div
-        className={`${container} flex flex-col gap-4 py-6 text-caption md:flex-row md:flex-wrap md:items-center md:justify-between`}
+        className={`${container} flex flex-col gap-2 py-6 text-caption md:flex-row md:flex-wrap md:items-center md:justify-between`}
       >
         <p>© 2026 Alina Bolharova</p>
-        <ul className="flex flex-wrap gap-6 uppercase">
+        <ul className="flex flex-wrap gap-x-6 uppercase">
           {contactLinks.map((l) => (
             <li key={l.label}>
               <a href={l.href} target="_blank" rel="noopener noreferrer" className={link}>
