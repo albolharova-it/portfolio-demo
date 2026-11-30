@@ -3,6 +3,7 @@ import Link from "next/link";
 import photo from "@/assets/photo.jpg";
 import { Button } from "@/components/Button";
 import { Nav } from "@/components/Nav";
+import { WorkCard } from "@/components/WorkCard";
 
 /** Shared section container: page width and side gutters (see CLAUDE.md, «Розкладка»). */
 const container = "mx-auto w-full max-w-page px-6 md:px-8";
@@ -53,11 +54,11 @@ function CaseLink({ number, title, type, href }: (typeof cases)[number]) {
 
 function SelectedWork() {
   return (
-    <section aria-labelledby="work-title" className="flex w-full max-w-md flex-col gap-6 justify-self-center">
+    <section aria-labelledby="work-title" className="flex w-full flex-col gap-6">
       <h2 id="work-title" className="text-caption uppercase">
         ( Selected work )
       </h2>
-      <div className="relative aspect-square w-full overflow-hidden rounded-full bg-accent">
+      <div className="relative aspect-square w-full max-w-md self-center overflow-hidden rounded-full bg-accent">
         <Grooves />
         <div className="absolute inset-0 grid grid-rows-3 place-items-center p-8">
           <CaseLink {...cases[0]} />
@@ -69,6 +70,14 @@ function SelectedWork() {
           <CaseLink {...cases[1]} />
         </div>
       </div>
+      {/* Interface previews (mentor note 2). Covers come with the Lasunka and BalanceFIT screenshots. */}
+      <ul className="grid gap-4 md:grid-cols-2">
+        {cases.map((c) => (
+          <li key={c.number}>
+            <WorkCard number={c.number} title={c.title} type={c.type} href={c.href} />
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
