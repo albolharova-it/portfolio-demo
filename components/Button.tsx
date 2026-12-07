@@ -91,8 +91,16 @@ export function Button(props: ButtonProps) {
   const className = `${base} ${sizes[size]} ${enabled[variant]}`;
 
   if (props.href !== undefined) {
+    // A file to download (e.g. the CV PDF) is not a page: a plain <a>, so Next.js doesn't prefetch it as a route.
+    if (props.download) {
+      return (
+        <a href={props.href} download className={className}>
+          {children}
+        </a>
+      );
+    }
     return (
-      <Link href={props.href} download={props.download || undefined} className={className}>
+      <Link href={props.href} className={className}>
         {children}
       </Link>
     );
