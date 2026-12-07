@@ -33,7 +33,7 @@ export async function sendRequest(input: Values & { company?: string }): Promise
     from: FROM,
     to: TO,
     replyTo: values.email, // «Reply» in the mail client answers the person who wrote
-    subject: `Portfolio request from ${values.name}`,
+    subject: `Заявка з сайту від ${values.name}`,
     text: `${values.message}\n\n— ${values.name} <${values.email}>`,
   });
 
