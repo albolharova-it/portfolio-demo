@@ -140,6 +140,9 @@ export const en = {
     ctaTitle: "Like what you see?",
     cta: "I’m open to full-time, project and remote work. Tell me about your project.",
     ctaButton: "Contact me",
+    zoom: "Magnify",
+    zoomClose: "Close",
+    scrollHint: "Scroll down",
   },
   copy: {
     label: "Copy email",

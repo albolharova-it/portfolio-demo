@@ -107,7 +107,13 @@ export default async function CasePage({ params }: PageProps<"/[lang]/cases/[slu
                 item.images[k] && text.images[k] ? (
                   <figure key={k} className="flex flex-col gap-3">
                     {item.scrollImages?.includes(k) ? (
-                      <LaptopScreen src={item.images[k]} alt={text.images[k].alt} />
+                      <LaptopScreen
+                        src={item.images[k]}
+                        alt={text.images[k].alt}
+                        scrollHint={labels.scrollHint}
+                        zoomLabel={labels.zoom}
+                        closeLabel={labels.zoomClose}
+                      />
                     ) : (
                       <div className="relative aspect-cover w-full overflow-hidden rounded-card bg-surface">
                         <Image

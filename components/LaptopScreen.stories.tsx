@@ -16,7 +16,7 @@ const meta = {
 - \`src\` — високий скрін сторінки (імпорт із \`assets/\`).
 - \`alt\` — що показано на екрані; він же назва прокручуваної області для скрінрідерів.
 
-**Стани.** default: рамка \`ink\`, тло \`surface\`, екран \`canvas\`. focus: контур \`accent\` навколо екрана (його можна прокручувати стрілками). hover, disabled: не потрібні — компонент не кнопка й не посилання.
+**Стани.** default: рамка \`ink\`, тло \`surface\`, екран \`canvas\`. focus: контур \`accent\` навколо екрана (його можна прокручувати стрілками). Лупа: кнопка \`Button\` (secondary, \`sm\`) відкриває ту саму сторінку у великому вікні \`dialog\` (Esc або «Закрити» — закриває; фокус не виходить за вікно). Стани кнопки — як у \`Button\`.
 
 **Токени.** \`surface\`, \`ink\`, \`line\`, \`canvas\`, \`accent\`, \`rounded-card\`, \`rounded-control\`, \`aspect-cover\`; відступи \`p-2\`, \`p-4\`, \`p-8\`, \`h-3\`.
 
@@ -33,7 +33,7 @@ import page from "@/assets/cases/lasunka/image-1.jpg";
       },
     },
   },
-  args: { src: catalog, alt: "Сторінка каталогу Lasunka, яку можна прокрутити" },
+  args: { src: catalog, alt: "Сторінка каталогу Lasunka, яку можна прокрутити", scrollHint: "Гортайте вниз", zoomLabel: "Збільшити", closeLabel: "Закрити" },
 } satisfies Meta<typeof LaptopScreen>;
 
 export default meta;
