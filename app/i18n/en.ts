@@ -34,7 +34,7 @@ export const en = {
     },
     work: {
       title: "( Selected work )",
-      cases: [{ type: "website + app" }, { type: "mobile app" }],
+      cases: [{ type: "website" }, { type: "mobile app" }],
       count: "2 cases",
       caption: "Concepts · 2026",
     },
@@ -45,7 +45,7 @@ export const en = {
     cases: {
       items: [
         {
-          title: "Lasunka — website + app",
+          title: "Lasunka — website",
           meta: "Concept redesign",
           summary: "There was no online ordering. The redesign makes an order possible in 3–4 steps.",
           contextLabel: "Problem",

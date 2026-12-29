@@ -35,7 +35,7 @@ export const uk: Dictionary = {
     },
     work: {
       title: "( Вибрані роботи )",
-      cases: [{ type: "сайт + застосунок" }, { type: "мобільний застосунок" }],
+      cases: [{ type: "сайт" }, { type: "мобільний застосунок" }],
       count: "2 кейси",
       caption: "Концепти · 2026",
     },
@@ -46,7 +46,7 @@ export const uk: Dictionary = {
     cases: {
       items: [
         {
-          title: "Lasunka — сайт + застосунок",
+          title: "Lasunka — сайт",
           meta: "Концептуальний редизайн",
           summary: "Онлайн-замовлення не було. Редизайн дає змогу оформити замовлення за 3–4 кроки.",
           contextLabel: "Проблема",

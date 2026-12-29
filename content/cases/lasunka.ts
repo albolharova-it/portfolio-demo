@@ -15,7 +15,7 @@ export const lasunka: Case = {
   images: [image1, image2, image3],
   text: {
     en: {
-      title: "Lasunka — website + app",
+      title: "Lasunka — website",
       role: "UI/UX Designer",
       type: "Concept redesign",
       summary: "There was no online ordering. The redesign makes an order possible in 3–4 steps.",
@@ -36,7 +36,7 @@ export const lasunka: Case = {
       ],
     },
     uk: {
-      title: "Lasunka — сайт + застосунок",
+      title: "Lasunka — сайт",
       role: "UI/UX-дизайнерка",
       type: "Концептуальний редизайн",
       summary: "Онлайн-замовлення не було. Редизайн дає змогу оформити замовлення за 3–4 кроки.",
