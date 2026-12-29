@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/Button";
+import { LaptopScreen } from "@/components/LaptopScreen";
 import { WorkCard } from "@/components/WorkCard";
 import { cases, getCase } from "@/content/cases";
 import { getDictionary, hasLocale, localePath, locales } from "../../../i18n";
@@ -105,15 +106,19 @@ export default async function CasePage({ params }: PageProps<"/[lang]/cases/[slu
               {pictures.map((k) =>
                 item.images[k] && text.images[k] ? (
                   <figure key={k} className="flex flex-col gap-3">
-                    <div className="relative aspect-cover w-full overflow-hidden rounded-card bg-surface">
-                      <Image
-                        src={item.images[k]}
-                        alt={text.images[k].alt}
-                        fill
-                        sizes="(min-width: 768px) 36rem, 100vw"
-                        className="object-cover"
-                      />
-                    </div>
+                    {item.scrollImages?.includes(k) ? (
+                      <LaptopScreen src={item.images[k]} alt={text.images[k].alt} />
+                    ) : (
+                      <div className="relative aspect-cover w-full overflow-hidden rounded-card bg-surface">
+                        <Image
+                          src={item.images[k]}
+                          alt={text.images[k].alt}
+                          fill
+                          sizes="(min-width: 768px) 36rem, 100vw"
+                          className="object-cover"
+                        />
+                      </div>
+                    )}
                     <figcaption className="text-caption text-ink-muted">{text.images[k].caption}</figcaption>
                   </figure>
                 ) : null,

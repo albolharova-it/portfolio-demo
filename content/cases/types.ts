@@ -30,5 +30,7 @@ export type Case = {
   share: StaticImageData;
   /** Pictures inside the text (4:3). */
   images: StaticImageData[];
+  /** Numbers (from 0) of the pictures that are tall screenshots: shown on a laptop screen that scrolls. */
+  scrollImages?: number[];
   text: { en: CaseText; uk: CaseText };
 };
