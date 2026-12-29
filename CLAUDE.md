@@ -59,6 +59,15 @@ Next.js (App Router), TypeScript, Tailwind.
   однакові в обох мовах.
 - Кирилиця малюється запасним шрифтом Georgia (див. «Правила»).
 
+## Кейси
+- Дані кейсів — `content/cases` (по файлу на кейс: тексти двома мовами,
+  рік, картинки; список — `index.ts`, адреси — `slugs.ts`). Сторінка —
+  `app/[lang]/cases/[slug]/page.tsx`, опис — [docs/case.md](docs/case.md).
+  Картинки кейсів — у `assets/cases/<slug>/`, імпортом: обкладинка й
+  картинки в тексті 4:3 (`aspect-cover`), `share.jpg` 1200×630.
+- Шерінг (Open Graph, Twitter) будує `app/seo.ts` від `siteUrl`;
+  спільна картинка сайту — `assets/share.jpg`.
+
 ## Компоненти
 Лежать у `components/`; поруч — історія `<Назва>.stories.tsx` з
 Controls і docs (Storybook: `npm run storybook`).
@@ -113,6 +122,7 @@ Controls і docs (Storybook: `npm run storybook`).
 - Опис головної (секції, id, поведінка на 375/768/1024/1440): [docs/homepage.md](docs/homepage.md)
 - Опис «Про мене»: [docs/about.md](docs/about.md)
 - Опис «Контакти»: [docs/contact.md](docs/contact.md)
+- Опис сторінки кейса: [docs/case.md](docs/case.md)
 - Сайт: https://portfolio-demo-delta-lime.vercel.app
 - Storybook: https://portfolio-demo-delta-lime.vercel.app/storybook
 - Токени: `app/globals.css` (`@theme`); огляд — Storybook,

@@ -19,8 +19,8 @@ Nov 11, 2026 · @Alina
 | `/` · `/uk` | Хто я за 10 секунд, шлях до заявки | [docs/homepage.md](docs/homepage.md) | є |
 | `/about` · `/uk/about` | Повна історія: біо, досвід, освіта, як я працюю, заклик написати | [docs/about.md](docs/about.md) | є |
 | `/contact` · `/uk/contact` | Усі способи звʼязку: пошта, канали, час відповіді, форма заявки | [docs/contact.md](docs/contact.md) | є |
-| Кейс Lasunka (сайт + застосунок, concept redesign) | Онлайн-замовлення не було → замовлення за 3–4 кроки | — | пізніше |
-| Кейс BalanceFIT (concept, solo project) | Онбординг у 3–4 кроки → персональний план | — | пізніше |
+| `/cases/lasunka` · `/uk/cases/lasunka` | Кейс Lasunka (сайт + застосунок, concept redesign): замовлення за 3–4 кроки | [docs/case.md](docs/case.md) | є (тексти й картинки — чернетки) |
+| `/cases/balancefit` · `/uk/cases/balancefit` | Кейс BalanceFIT (concept, solo project): онбординг → персональний план | [docs/case.md](docs/case.md) | є (тексти й картинки — чернетки) |
 | Список робіт | Усі кейси на одній сторінці | — | пізніше |
 | Адмінка | Керування кейсами | — | пізніше |
 

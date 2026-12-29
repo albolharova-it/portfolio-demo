@@ -44,7 +44,7 @@
 **Зміст.**
 - `h1`: «UI/UX designer for brands that sell online: a clear catalog, a simple cart, a fast checkout.»
 - Під ним: «UI/UX Designer · Warsaw · Open to full-time, project and remote work.»
-- Кнопки: «View Lasunka case» (primary, `#lasunka`) і «Contact me» (secondary, `#contact`).
+- Кнопки: «View Lasunka case» (primary, веде на сторінку кейса `/cases/lasunka`) і «Contact me» (secondary, `#contact`).
 - Фото на першому екрані немає — воно у картці «Про мене» (секція 7).
 
 **Система.** `Button` (одна primary на зону), `h1` — `text-heading` на 375, `text-display` з 768, `text-caption text-ink-muted` для рядка під ним. Надпис «01 About me» над `h1` прибрати.
@@ -60,7 +60,7 @@
 
 **Зміст.** Заголовок «( Selected work )»; кругова композиція «платівка»; 01 Lasunka — website + app; 02 BalanceFIT — mobile app; у центрі «2 cases · Concepts · 2026». У кожного кейсу — превʼю інтерфейсу й власне посилання (зауваження ментора 2).
 
-**Система.** `WorkCard` з обкладинкою `aspect-cover` для превʼю (поки немає скрінів — плейсхолдер з номером), коло — `bg-accent`, текст `text-canvas`. Картки — список `ul`, `gap-4`; коло не ширше за `max-w-md`.
+**Система.** `WorkCard` з обкладинкою кейса (`cover` з `content/cases`, `aspect-cover`) і посиланням на `/cases/<slug>`; пункти кола ведуть туди ж. Коло — `bg-accent`, текст `text-canvas`. Картки — список `ul`, `gap-4`; коло не ширше за `max-w-md`.
 
 | Ширина | Поведінка |
 |---|---|
@@ -79,13 +79,11 @@
 |---|---|
 | 375–1440 | Один рядок на всю ширину вікна, зайве обрізається (`overflow-hidden`), горизонтального скролу сторінки немає. |
 
-## 5. Кейси — `lasunka`, `balancefit`
+## 5. Кейси (коротко) — `lasunka`, `balancefit`
 
-**Зміст.**
-- 01 «Lasunka — website + app», «Concept redesign». «There was no online ordering. The redesign makes an order possible in 3–4 steps.» Problem: «The order button was hard to find, there was too much information and no clear hierarchy.» What I did (5 пунктів з CV) і фокус (UX research · User flow · … · Figma). Далі — «було / стало», коли будуть скріни.
-- 02 «BalanceFIT — mobile app», «Concept · Solo project». «Onboarding in 3–4 steps leads to a personal plan.» About: fitness and nutrition app… What I did (5 пунктів з CV) і фокус.
+**Зміст.** Для кожного кейса: номер, назва, тип, підсумок, рядок «Problem» / «About» і кнопка-посилання «Read the Lasunka case» / «Read the BalanceFIT case» на сторінку кейса. Повний текст і картинки — на [сторінці кейса](case.md).
 
-**Система.** `text-heading` для назви, `text-caption uppercase text-ink-muted` для типу, `text-lead` для підсумку.
+**Система.** `text-heading` для назви, `text-caption uppercase text-ink-muted` для типу, `text-lead` для підсумку, `Button` secondary. Тексти — у `app/i18n` (`home.cases`).
 
 | Ширина | Поведінка |
 |---|---|
