@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { container, contactLinks, email } from "@/app/site";
 
 const link =
@@ -13,6 +14,16 @@ export function SiteFooter() {
       >
         <p>© 2026 Alina Bolharova</p>
         <ul className="flex flex-wrap gap-x-6 uppercase">
+          <li>
+            <Link href="/about" className={link}>
+              About
+            </Link>
+          </li>
+          <li>
+            <Link href="/contact" className={link}>
+              Contact
+            </Link>
+          </li>
           <li>
             <a href={`mailto:${email}`} className={`${link} normal-case`}>
               {email}

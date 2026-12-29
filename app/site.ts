@@ -9,9 +9,9 @@ export const contactLinks = [
   { label: "Telegram", href: "https://t.me/alinabolharova" },
 ];
 
-/** Menu items, in order. */
+/** Pages of the site, in menu order. Anchors of the home page are written as `/#id`. */
 export const navItems = [
-  { label: "Work", href: "#work" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
