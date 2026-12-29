@@ -10,7 +10,7 @@
 
 ## 1. Контакти — `contact-intro`
 
-**Зміст.** `h1` «Contact»; «Open to full-time, project and remote work. Write to me about your project.»; пошта текстом (`mailto:`, відкриває поштову програму); кнопка «Copy email» (після натискання «Copied ✓», екранний читач чує повідомлення); канали LinkedIn, Behance, Telegram (нова вкладка, «↗»); рядок «I usually reply within two working days.»
+**Зміст.** `h1` «Contact»; «Open to full-time, project and remote work. Write to me about your project.»; пошта текстом (`mailto:`, відкриває поштову програму); кнопка «Copy email» (після натискання «Copied ✓», екранний читач чує повідомлення); канали LinkedIn, Behance, Telegram (нова вкладка, «↗»); рядок «I reply the same or the next working day.»
 **Система.** `CopyButton` (secondary), `text-lead` для пошти, `text-caption text-ink-muted` для рядка про час відповіді. Зона посилань — `inline-block py-2`.
 
 ## 2. Форма заявки — `write`

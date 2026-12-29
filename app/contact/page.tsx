@@ -41,7 +41,7 @@ export default function ContactPage() {
             </li>
           ))}
         </ul>
-        <p className="text-caption text-ink-muted">I usually reply within two working days.</p>
+        <p className="text-caption text-ink-muted">I reply the same or the next working day.</p>
       </section>
 
       <section id="write" aria-labelledby="write-title" className="flex flex-col gap-4">

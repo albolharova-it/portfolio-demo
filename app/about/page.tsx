@@ -81,13 +81,12 @@ export default function AboutPage() {
           </div>
           <div className="flex max-w-text flex-col gap-4">
             <p>
-              I design websites and mobile apps and take them from research to a design system in Figma. I have a year
-              of hands-on work behind me: concept redesigns, user flows, wireframes, interfaces and prototypes.
+              I design interfaces for brands that sell online: a clear catalog, a simple cart, a fast checkout. A year of
+              hands-on work on websites and mobile apps, from research to a finished design system.
             </p>
             <p>
-              Before design I spent years in client experience, from salon administrator to clinic director. That is
-              where I learned to listen to people, and I bring it to every project: I start with what blocks a person
-              from buying, then shorten the path.
+              Years in client service taught me what customers actually struggle with. I bring that into every screen I
+              design.
             </p>
           </div>
           <dl className="flex flex-col gap-3 border-t border-line pt-4">
@@ -124,12 +123,8 @@ export default function AboutPage() {
           How I work
         </h2>
         <p>
-          I go from UX research and user flows to wireframes, UI and responsive layouts, then collect them into a design
-          system and a clickable prototype. I check usability before handing anything over.
-        </p>
-        <p>
-          I work in Figma and FigJam, use Adobe Photoshop and Illustrator for graphics, and lean on ChatGPT and Claude
-          for research and drafts.
+          I find what blocks the purchase, shorten the path to the order, give each screen one clear main action, and
+          collect it all in a UI kit that developers can use. Figma and FigJam are my main tools.
         </p>
       </section>
 
@@ -140,9 +135,12 @@ export default function AboutPage() {
       >
         <div className="flex max-w-text flex-col gap-3">
           <h2 id="about-contact-title" className="text-heading">
-            Let’s work together
+            Have a project?
           </h2>
-          <p>I’m open to full-time, project and remote work. Tell me about your project.</p>
+          <p>
+            I’m open to full-time, project and remote work. Describe your project, and I’ll reply with questions or a
+            plan.
+          </p>
         </div>
         <Button variant="primary" href="/contact">
           Contact me

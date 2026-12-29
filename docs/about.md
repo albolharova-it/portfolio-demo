@@ -15,7 +15,7 @@
 
 ## 1. Про мене — `about-intro`
 
-**Зміст.** Фото (`next/image`, `alt` «Alina Bolharova, UI/UX designer», `aspect-portrait`); `h1` «Alina Bolharova»; рядок «UI/UX Designer · Warsaw»; біо з двох абзаців; факти Location, Role, Languages; кнопка «Download CV ↓».
+**Зміст.** Фото (`next/image`, `alt` «Alina Bolharova, UI/UX designer», `aspect-portrait`); `h1` «Alina Bolharova»; рядок «UI/UX Designer · Warsaw»; біо з двох абзаців (про що я проєктую і чому клієнтський досвід важливий); факти Location, Role, Languages; кнопка «Download CV ↓».
 **Система.** Картка `rounded-card bg-surface p-6`, `h1` — `text-heading` на 375, `text-display` з 768, `Button` secondary.
 
 | Ширина | Поведінка |
@@ -38,13 +38,13 @@
 
 ## 4. Як я працюю — `approach`
 
-**Зміст.** `h2` «How I work»; два абзаци: шлях від research до design system і прототипу; інструменти (Figma, FigJam, Photoshop, Illustrator, ChatGPT / Claude).
+**Зміст.** `h2` «How I work»; один абзац: що блокує покупку, скорочення шляху до замовлення, одна головна дія на екрані, UI-кіт для розробників; основні інструменти — Figma і FigJam.
 **Система.** `text-heading`, текст `max-w-text`.
 Ширини: одна колонка на всіх; на 1440 не ширша за `max-w-text`.
 
 ## 5. Заклик — `about-contact`
 
-**Зміст.** `h2` «Let’s work together»; «I’m open to full-time, project and remote work. Tell me about your project.»; кнопка «Contact me» (primary, `/contact`).
+**Зміст.** `h2` «Have a project?»; «I’m open to full-time, project and remote work. Describe your project, and I’ll reply with questions or a plan.»; кнопка «Contact me» (primary, `/contact`).
 **Система.** Картка `rounded-card bg-surface p-6`, `Button` primary.
 
 | Ширина | Поведінка |
