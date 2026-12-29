@@ -20,7 +20,7 @@ export const balancefit: Case = {
       type: "Concept · Solo project",
       summary: "Onboarding in 3–4 steps leads to a personal plan.",
       tags: ["UX research", "Competitor analysis", "User persona", "User flow", "UI design", "Mobile design"],
-      coverAlt: "A phone with the BalanceFIT start screen and a “Sign up” button, tied with white cords over a blurred gym photo",
+      coverAlt: "A laptop on a white background showing the BalanceFIT slide: a phone with the start screen and a “Sign up” button, tied with white cords over a blurred gym photo",
       shareAlt: "BalanceFIT — fitness and nutrition mobile app concept",
       images: [
         { alt: "A phone with a list of workout types: Pilates, Cross training, Belly, over a photo of runners and a gold card with the main task", caption: "The main task and the workout list in the app." },
@@ -41,7 +41,7 @@ export const balancefit: Case = {
       type: "Концепт · Соло-проєкт",
       summary: "Онбординг у 3–4 кроки веде до персонального плану.",
       tags: ["UX-дослідження", "Аналіз конкурентів", "Юзер-персона", "User flow", "UI-дизайн", "Мобільний дизайн"],
-      coverAlt: "Телефон зі стартовим екраном BalanceFIT і кнопкою «Реєстрація», обвитий білими шнурами на розмитому фото залу",
+      coverAlt: "Ноутбук на білому тлі зі слайдом BalanceFIT: телефон зі стартовим екраном і кнопкою «Реєстрація», обвитий білими шнурами на розмитому фото залу",
       shareAlt: "BalanceFIT — концепт мобільного застосунку для фітнесу й харчування",
       images: [
         { alt: "Телефон зі списком типів тренувань — Pilates, Cross trening, Belly — на фото бігунів і золота картка з головним завданням", caption: "Головне завдання й список тренувань у застосунку." },
