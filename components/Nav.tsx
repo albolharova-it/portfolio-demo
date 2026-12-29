@@ -65,10 +65,16 @@ export type MenuButtonProps = {
   /** id of the panel the button opens (`aria-controls`). */
   controls: string;
   onClick: () => void;
+  /** Labels in the page language; default English. */
+  openLabel?: string;
+  closeLabel?: string;
 };
 
-/** Button that opens and closes the menu panel below `lg`; hidden from `lg`. Tap target 44px or more. */
-export function MenuButton({ open, controls, onClick }: MenuButtonProps) {
+/**
+ * Icon button that opens and closes the menu panel below `lg`; hidden from `lg`. Tap target 48px.
+ * The icon changes (three lines / cross); the name for screen readers is `openLabel` / `closeLabel`.
+ */
+export function MenuButton({ open, controls, onClick, openLabel = "Menu", closeLabel = "Close" }: MenuButtonProps) {
   return (
     <button
       type="button"
@@ -76,12 +82,15 @@ export function MenuButton({ open, controls, onClick }: MenuButtonProps) {
       aria-controls={controls}
       onClick={onClick}
       className={
-        "inline-flex items-center justify-center rounded-control border border-ink-muted px-6 py-3 " +
-        "text-body uppercase text-accent transition-colors hover:border-accent hover:bg-accent hover:text-canvas " +
+        "inline-flex items-center justify-center rounded-control border border-ink-muted p-3 " +
+        "text-accent transition-colors hover:border-accent hover:bg-accent hover:text-canvas " +
         "outline-accent focus-visible:outline-2 focus-visible:outline-offset-2 lg:hidden"
       }
     >
-      {open ? "Close" : "Menu"}
+      <span className="sr-only">{open ? closeLabel : openLabel}</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.5">
+        {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+      </svg>
     </button>
   );
 }

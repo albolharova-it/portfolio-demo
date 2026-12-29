@@ -5,9 +5,9 @@ import { Button } from "@/components/Button";
 import { TextArea } from "@/components/TextArea";
 import { TextField } from "@/components/TextField";
 import { sendRequest } from "./actions";
-import { formText, MESSAGE_LIMIT, validate, type Values } from "./contact-shared";
+import { MESSAGE_LIMIT, validate, type FormText, type Values } from "./contact-shared";
 
-export function ContactForm() {
+export function ContactForm({ formText }: { formText: FormText }) {
   const [values, setValues] = useState<Values>({ name: "", email: "", message: "" });
   const [company, setCompany] = useState(""); // honeypot: real people never see or fill it
   const [tried, setTried] = useState(false);
@@ -16,7 +16,7 @@ export function ContactForm() {
   const successRef = useRef<HTMLDivElement>(null);
   const sendingRef = useRef(false); // set synchronously, so a fast double click can't send twice
 
-  const errors = tried ? validate(values) : {};
+  const errors = tried ? validate(values, formText) : {};
 
   useEffect(() => {
     if (status === "sent") successRef.current?.focus();
@@ -29,7 +29,7 @@ export function ContactForm() {
     e.preventDefault();
     if (sendingRef.current) return; // a double click sends once
     setTried(true);
-    if (Object.keys(validate(values)).length > 0) {
+    if (Object.keys(validate(values, formText)).length > 0) {
       // Focus the first field with an error once React has rendered the messages.
       requestAnimationFrame(() =>
         formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus(),

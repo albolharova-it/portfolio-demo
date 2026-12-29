@@ -1,27 +1,37 @@
 import Link from "next/link";
-import { container, contactLinks, email } from "@/app/site";
+import { localePath, type Locale } from "@/app/i18n";
+import type { Dictionary } from "@/app/i18n/en";
+import { container, contactLinks, email, navPaths } from "@/app/site";
 
 const link =
   "inline-block rounded-control py-2 underline-offset-4 hover:underline " +
   "outline-canvas focus-visible:outline-2 focus-visible:outline-offset-2";
 
-/** Site footer shared by all pages: copyright, channels and a way back to the top. */
-export function SiteFooter() {
+/** Site footer shared by all pages: copyright, pages, channels and a way back to the top. */
+export function SiteFooter({
+  lang,
+  text,
+  nav,
+}: {
+  lang: Locale;
+  text: Dictionary["footer"];
+  nav: Dictionary["common"]["nav"];
+}) {
   return (
     <footer id="footer" className="border-t border-ink-muted bg-accent text-canvas">
       <div
         className={`${container} flex flex-col gap-2 py-6 text-caption md:flex-row md:flex-wrap md:items-center md:justify-between`}
       >
-        <p>© 2026 Alina Bolharova</p>
+        <p>{text.copyright}</p>
         <ul className="flex flex-wrap gap-x-6 uppercase">
           <li>
-            <Link href="/about" className={link}>
-              About
+            <Link href={localePath(lang, navPaths.about)} className={link}>
+              {nav.about}
             </Link>
           </li>
           <li>
-            <Link href="/contact" className={link}>
-              Contact
+            <Link href={localePath(lang, navPaths.contact)} className={link}>
+              {nav.contact}
             </Link>
           </li>
           <li>
@@ -38,7 +48,7 @@ export function SiteFooter() {
           ))}
           <li>
             <a href="#top" className={link}>
-              Back to top ↑
+              {text.top}
             </a>
           </li>
         </ul>

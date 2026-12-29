@@ -8,13 +8,23 @@ export type CopyButtonProps = {
   text: string;
   /** Button label before copying. */
   label?: string;
+  /** Texts in the page language; default English. */
+  copiedLabel?: string;
+  copiedStatus?: string;
+  failedStatus?: string;
 };
 
 /**
  * Secondary button that copies `text` to the clipboard. After a click the label says «Copied ✓» for two seconds
  * and a status message is announced to screen readers; if the browser refuses, the message says so.
  */
-export function CopyButton({ text, label = "Copy email" }: CopyButtonProps) {
+export function CopyButton({
+  text,
+  label = "Copy email",
+  copiedLabel = "Copied ✓",
+  copiedStatus = "Email copied to the clipboard",
+  failedStatus = "Couldn’t copy. Select the address and copy it by hand.",
+}: CopyButtonProps) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
 
   useEffect(() => {
@@ -34,10 +44,10 @@ export function CopyButton({ text, label = "Copy email" }: CopyButtonProps) {
 
   return (
     <span className="inline-flex flex-wrap items-center gap-3">
-      <Button onClick={copy}>{state === "copied" ? "Copied ✓" : label}</Button>
+      <Button onClick={copy}>{state === "copied" ? copiedLabel : label}</Button>
       <span role="status" className={state === "failed" ? "text-caption text-danger" : "sr-only"}>
-        {state === "copied" && "Email copied to the clipboard"}
-        {state === "failed" && "Couldn’t copy. Select the address and copy it by hand."}
+        {state === "copied" && copiedStatus}
+        {state === "failed" && failedStatus}
       </span>
     </span>
   );
