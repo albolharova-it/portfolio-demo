@@ -81,9 +81,9 @@
 
 ## 5. Кейси (коротко) — `lasunka`, `balancefit`
 
-**Зміст.** Для кожного кейса: номер, назва, тип, підсумок, рядок «Problem» / «About» і кнопка-посилання «Read the Lasunka case» / «Read the BalanceFIT case» на сторінку кейса. Повний текст і картинки — на [сторінці кейса](case.md).
+**Зміст.** Для кожного кейса — картка: номер, назва (посилання), тип, підсумок, рядок «Problem» / «About» і кнопка «Read the Lasunka case» / «Read the BalanceFIT case». Уся картка клікабельна: посилання в назві розтягнуте на всю картку, клік будь-де відкриває сторінку кейса; hover підкреслює назву. Повний текст і картинки — на [сторінці кейса](case.md).
 
-**Система.** `text-heading` для назви, `text-caption uppercase text-ink-muted` для типу, `text-lead` для підсумку, `Button` secondary. Тексти — у `app/i18n` (`home.cases`).
+**Система.** Картка `rounded-card bg-surface p-6`; `text-heading` для назви, `text-caption uppercase text-ink-muted` для типу, `text-lead` для підсумку, `Button` secondary. Тексти — у `app/i18n` (`home.cases`).
 
 | Ширина | Поведінка |
 |---|---|

@@ -102,21 +102,38 @@ function CaseStudy({
   item: Text["cases"]["items"][number];
 }) {
   const { title, meta, summary, contextLabel, problem, link } = item;
+  const href = localePath(lang, `/cases/${slug}`);
   return (
-    <section id={slug} aria-labelledby={`${slug}-title`} className="flex max-w-text flex-col items-start gap-4">
+    <section
+      id={slug}
+      aria-labelledby={`${slug}-title`}
+      className="group relative flex flex-col items-start gap-4 rounded-card bg-surface p-6"
+    >
       <p className="text-body">{number}</p>
       <div className="flex flex-col gap-2">
         <h2 id={`${slug}-title`} className="text-heading">
-          {title}
+          {/* The link stretches over the whole card (::after), so a click anywhere opens the case. */}
+          <Link
+            href={href}
+            className={
+              "rounded-card underline-offset-4 outline-accent group-hover:underline " +
+              "after:absolute after:inset-0 after:rounded-card focus-visible:outline-2 focus-visible:outline-offset-2"
+            }
+          >
+            {title}
+          </Link>
         </h2>
         <p className="text-caption uppercase text-ink-muted">{meta}</p>
       </div>
-      <p className="text-lead">{summary}</p>
-      <p>
+      <p className="max-w-text text-lead">{summary}</p>
+      <p className="max-w-text">
         <span className="text-ink-muted">{contextLabel}: </span>
         {problem}
       </p>
-      <Button href={localePath(lang, `/cases/${slug}`)}>{link}</Button>
+      {/* Same address as the title link: a visible button for those who look for one. */}
+      <div className="relative">
+        <Button href={href}>{link}</Button>
+      </div>
     </section>
   );
 }
