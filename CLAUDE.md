@@ -36,8 +36,13 @@ Next.js (App Router), TypeScript, Tailwind.
   `max-w-7xl`, `max-w-xl` та інші стандартні ширини не використовуй.
 - Стилі пишемо від 375 угору (mobile-first). Горизонтального скролу
   сторінки немає на жодній ширині.
-- Порядок секцій, `id` і поведінка на ширинах — у
-  [docs/homepage.md](docs/homepage.md); меню веде лише на ці якорі.
+- Порядок секцій, `id` і поведінка на ширинах — в описах сторінок
+  ([layout](docs/layout.md), [головна](docs/homepage.md),
+  [Про мене](docs/about.md), [Контакти](docs/contact.md)); сторінки мають
+  збігатися з ними за складом, порядком і `id`. Меню веде лише на наявні
+  сторінки; якорі головної пишемо як `/#id`.
+- Шапку й футер підключає лише `app/layout.tsx` (без `'use client'`);
+  у `page.tsx` їх немає.
 
 ## Компоненти
 Лежать у `components/`; поруч — історія `<Назва>.stories.tsx` з
@@ -54,8 +59,12 @@ Controls і docs (Storybook: `npm run storybook`).
   `TextField`; лічильник понад ліміт — `danger`.
 - `WorkCard` — картка кейсу: обкладинка, номер, назва, тип, `href`.
   Стани: default, hover, focus, disabled з `disabledReason`.
-- `Nav` — навігація; `current` позначає поточний пункт. Стани:
-  default, hover, focus, поточний, вимкнений пункт з поясненням.
+- `Nav` — навігація; `current` позначає поточний пункт, `stacked` —
+  стовпчик до `lg` для панелі мобільного меню. Стани: default, hover,
+  focus, поточний, вимкнений пункт з поясненням. Поруч `MenuButton`
+  (кнопка меню до `lg`, зона не менше 44 px).
+- `CopyButton` — копіює текст (пошту) в буфер; після натискання
+  «Copied ✓», помилка — текстом `danger`.
 
 Новий компонент чи зміна стану — одразу оновлюй його історію, docs і
 цей список.
@@ -83,7 +92,10 @@ Controls і docs (Storybook: `npm run storybook`).
 
 ## Посилання
 - План сайту: [PLAN.md](PLAN.md)
+- Опис спільного layout: [docs/layout.md](docs/layout.md)
 - Опис головної (секції, id, поведінка на 375/768/1024/1440): [docs/homepage.md](docs/homepage.md)
+- Опис «Про мене»: [docs/about.md](docs/about.md)
+- Опис «Контакти»: [docs/contact.md](docs/contact.md)
 - Сайт: https://portfolio-demo-delta-lime.vercel.app
 - Storybook: https://portfolio-demo-delta-lime.vercel.app/storybook
 - Токени: `app/globals.css` (`@theme`); огляд — Storybook,
