@@ -23,7 +23,7 @@ export const balancefit: Case = {
       coverAlt: "A phone with the BalanceFIT start screen and a “Sign up” button, tied with white cords over a blurred gym photo",
       shareAlt: "BalanceFIT — fitness and nutrition mobile app concept",
       images: [
-        { alt: "A phone with a list of workout types: Pilates, Cross training, Belly, over a photo of runners and a gold card with the main task", caption: "The main task and the workout list in the app." },
+        { alt: "Three app screens on a sand background: “Achieve your goals” with a Start button, “Choose your program” with a list of workouts, and “Choose a convenient time” with a workout card", caption: "Onboarding: goal, program, time." },
         { alt: "A user flow diagram: from start through creating an account and confirmation by email or phone to the home page and the menu sections", caption: "The user flow: from the first launch to the home page." },
         { alt: "Two iPhones: the first screen with the line “First results in 30 days!” over a silhouette, and the last screen “Join us” with a QR code", caption: "The first screen and the invitation with a QR code." },
       ],
@@ -44,7 +44,7 @@ export const balancefit: Case = {
       coverAlt: "Телефон зі стартовим екраном BalanceFIT і кнопкою «Реєстрація», обвитий білими шнурами на розмитому фото залу",
       shareAlt: "BalanceFIT — концепт мобільного застосунку для фітнесу й харчування",
       images: [
-        { alt: "Телефон зі списком типів тренувань — Pilates, Cross trening, Belly — на фото бігунів і золота картка з головним завданням", caption: "Головне завдання й список тренувань у застосунку." },
+        { alt: "Три екрани застосунку на піщаному тлі: «Досягай своєї цілі» з кнопкою «Старт», «Обирай свою програму» зі списком тренувань і «Обирай зручний час для тренування» з карткою вправи", caption: "Онбординг: ціль, програма, час." },
         { alt: "Схема user flow: від старту через створення акаунта та підтвердження поштою чи телефоном до головної сторінки й розділів меню", caption: "User flow: від першого запуску до головної сторінки." },
         { alt: "Два айфони: перший екран із написом «Перші результати за 30 днів!» на силуеті та останній екран «Приєднуйся!» з QR-кодом", caption: "Перший екран і запрошення з QR-кодом." },
       ],
