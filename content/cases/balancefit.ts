@@ -23,9 +23,9 @@ export const balancefit: Case = {
       coverAlt: "A laptop on a white background showing the BalanceFIT slide: a phone with the start screen and a “Sign up” button, tied with white cords over a blurred gym photo",
       shareAlt: "BalanceFIT — fitness and nutrition mobile app concept",
       images: [
-        { alt: "A phone with a list of workout types: Pilates, Cross training, Belly, over a photo of runners and a gold card with the main task", caption: "The main task and the workout list in the app." },
+        { alt: "Three app screens on a sand background: “Achieve your goals” with a Start button, “Choose your program” with a list of workouts, and “Choose a convenient time” with a workout card", caption: "Onboarding: goal, program, time." },
         { alt: "A user flow diagram: from start through creating an account and confirmation by email or phone to the home page and the menu sections", caption: "The user flow: from the first launch to the home page." },
-        { alt: "A phone with the home screen: a week calendar, a reminder card and a list of today's achievements", caption: "The home screen: the week, a reminder and today's goals." },
+        { alt: "Two iPhones: the first screen with the line “First results in 30 days!” over a silhouette, and the last screen “Join us” with a QR code", caption: "The first screen and the invitation with a QR code." },
       ],
       body: [
         "BalanceFIT is a concept of a fitness and nutrition mobile app for people who want to keep an active lifestyle and reach their goals. It combines online workouts, personalized meal plans and individual coaching in one place, and helps people track progress, build healthy habits and stay motivated. The main task was an intuitive app that encourages healthy habits and helps users reach fitness and weight-loss goals through personal workout plans, progress tracking, calorie monitoring and motivational support.",
@@ -44,9 +44,9 @@ export const balancefit: Case = {
       coverAlt: "Ноутбук на білому тлі зі слайдом BalanceFIT: телефон зі стартовим екраном і кнопкою «Реєстрація», обвитий білими шнурами на розмитому фото залу",
       shareAlt: "BalanceFIT — концепт мобільного застосунку для фітнесу й харчування",
       images: [
-        { alt: "Телефон зі списком типів тренувань — Pilates, Cross trening, Belly — на фото бігунів і золота картка з головним завданням", caption: "Головне завдання й список тренувань у застосунку." },
+        { alt: "Три екрани застосунку на піщаному тлі: «Досягай своєї цілі» з кнопкою «Старт», «Обирай свою програму» зі списком тренувань і «Обирай зручний час для тренування» з карткою вправи", caption: "Онбординг: ціль, програма, час." },
         { alt: "Схема user flow: від старту через створення акаунта та підтвердження поштою чи телефоном до головної сторінки й розділів меню", caption: "User flow: від першого запуску до головної сторінки." },
-        { alt: "Телефон із головним екраном: тижневий календар, картка-нагадування й список досягнень на сьогодні", caption: "Головний екран: тиждень, нагадування й цілі на сьогодні." },
+        { alt: "Два айфони: перший екран із написом «Перші результати за 30 днів!» на силуеті та останній екран «Приєднуйся!» з QR-кодом", caption: "Перший екран і запрошення з QR-кодом." },
       ],
       body: [
         "BalanceFIT — концепт мобільного застосунку для фітнесу й харчування для людей, які хочуть підтримувати активний спосіб життя та досягати цілей. Він обʼєднує онлайн-тренування, персональні плани харчування й індивідуальний коучинг в одному місці, допомагає відстежувати прогрес, формувати здорові звички й не втрачати мотивацію. Головне завдання — інтуїтивний застосунок, що заохочує здорові звички й допомагає досягати цілей фітнесу та схуднення через персональні плани тренувань, відстеження прогресу, підрахунок калорій і мотиваційну підтримку.",
