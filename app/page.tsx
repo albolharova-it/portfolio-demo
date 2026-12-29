@@ -2,12 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import photo from "@/assets/photo.jpg";
 import { Button } from "@/components/Button";
-import { Nav } from "@/components/Nav";
 import { WorkCard } from "@/components/WorkCard";
 import { ContactForm } from "./contact-form";
-
-/** Shared section container: page width and side gutters (see CLAUDE.md, «Розкладка»). */
-const container = "mx-auto w-full max-w-page px-6 md:px-8";
+import { container, contactLinks, email } from "./site";
 
 const cases = [
   { number: "01", title: "Lasunka", type: "website + app", href: "#lasunka" },
@@ -320,12 +317,6 @@ function About() {
   );
 }
 
-const contactLinks = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/alina-bolharova-32a329404" },
-  { label: "Behance", href: "https://www.behance.net/81f51941" },
-  { label: "Telegram", href: "https://t.me/alinabolharova" },
-];
-
 function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="bg-accent text-canvas">
@@ -336,13 +327,13 @@ function Contact() {
           </h2>
           <p className="max-w-text">Open to full-time, project and remote work.</p>
           <a
-            href="mailto:al.malovanets@gmail.com"
+            href={`mailto:${email}`}
             className={
               "self-start rounded-control text-lead underline underline-offset-4 " +
               "outline-canvas focus-visible:outline-2 focus-visible:outline-offset-2"
             }
           >
-            al.malovanets@gmail.com
+            {email}
           </a>
           <ul className="flex flex-wrap gap-x-6">
             {contactLinks.map((l) => (
@@ -370,36 +361,6 @@ function Contact() {
   );
 }
 
-/** Site footer: copyright, channels and a way back to the top. */
-function Footer() {
-  const link =
-    "inline-block rounded-control py-2 underline-offset-4 hover:underline " +
-    "outline-canvas focus-visible:outline-2 focus-visible:outline-offset-2";
-  return (
-    <footer className="border-t border-ink-muted bg-accent text-canvas">
-      <div
-        className={`${container} flex flex-col gap-2 py-6 text-caption md:flex-row md:flex-wrap md:items-center md:justify-between`}
-      >
-        <p>© 2026 Alina Bolharova</p>
-        <ul className="flex flex-wrap gap-x-6 uppercase">
-          {contactLinks.map((l) => (
-            <li key={l.label}>
-              <a href={l.href} target="_blank" rel="noopener noreferrer" className={link}>
-                {l.label} ↗
-              </a>
-            </li>
-          ))}
-          <li>
-            <a href="#top" className={link}>
-              Back to top ↑
-            </a>
-          </li>
-        </ul>
-      </div>
-    </footer>
-  );
-}
-
 function Ticker() {
   const line = tags.join(" · ");
   return (
@@ -414,69 +375,34 @@ function Ticker() {
 export default function Home() {
   return (
     <>
-      <a
-        href="#content"
-        className={
-          "sr-only rounded-control bg-accent px-4 py-2 text-canvas outline-accent " +
-          "focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus-visible:outline-2 focus-visible:outline-offset-2"
-        }
-      >
-        Skip to content
-      </a>
-      <header id="top" className={`${container} flex flex-wrap items-center gap-x-4 gap-y-4 py-6 md:gap-x-6`}>
-        <Link
-          href="/"
-          className="order-1 mr-auto rounded-control text-lead outline-accent focus-visible:outline-2 focus-visible:outline-offset-2"
-        >
-          Alina Bolharova
-        </Link>
-        <div className="order-3 w-full lg:order-2 lg:w-auto">
-          <Nav
-            items={[
-              { label: "Work", href: "#work" },
-              { label: "About", href: "#about" },
-              { label: "Contact", href: "#contact" },
-            ]}
-          />
-        </div>
-        <div className="order-2 lg:order-3">
-          <Button size="sm" href="/cv.pdf" download>
-            <span className="sr-only md:not-sr-only">Download </span>CV ↓
-          </Button>
-        </div>
-      </header>
-
-      <main id="content" tabIndex={-1} className="flex flex-1 flex-col outline-none">
-        <div className={`${container} grid items-start gap-8 pb-8 lg:grid-cols-2`}>
-          <section id="intro" aria-labelledby="intro-title" className="flex max-w-text flex-col gap-6 lg:self-center">
-            <div className="flex flex-col gap-3">
-              <h1 id="intro-title" className="text-heading md:text-display">
-                UI/UX designer for brands that sell online: a clear catalog, a simple cart, a fast checkout.
-              </h1>
-              <p className="text-caption text-ink-muted">
-                UI/UX Designer · Warsaw · Open to full-time, project and remote work.
-              </p>
-            </div>
-            <div className="grid gap-4 md:flex md:flex-wrap">
-              <Button variant="primary" href="#lasunka">
-                View Lasunka case
-              </Button>
-              <Button href="#contact">Contact me</Button>
-            </div>
-          </section>
-
-          <div id="work" className="grid">
-            <SelectedWork />
+      <div className={`${container} grid items-start gap-8 pb-8 lg:grid-cols-2`}>
+        <section id="intro" aria-labelledby="intro-title" className="flex max-w-text flex-col gap-6 lg:self-center">
+          <div className="flex flex-col gap-3">
+            <h1 id="intro-title" className="text-heading md:text-display">
+              UI/UX designer for brands that sell online: a clear catalog, a simple cart, a fast checkout.
+            </h1>
+            <p className="text-caption text-ink-muted">
+              UI/UX Designer · Warsaw · Open to full-time, project and remote work.
+            </p>
           </div>
-        </div>
+          <div className="grid gap-4 md:flex md:flex-wrap">
+            <Button variant="primary" href="#lasunka">
+              View Lasunka case
+            </Button>
+            <Button href="#contact">Contact me</Button>
+          </div>
+        </section>
 
-        <Ticker />
-        <Cases />
-        <HowIWork />
-        <About />
-        <Contact />
-      </main>
-      <Footer />
+        <div id="work" className="grid">
+          <SelectedWork />
+        </div>
+      </div>
+
+      <Ticker />
+      <Cases />
+      <HowIWork />
+      <About />
+      <Contact />
     </>
   );
 }
