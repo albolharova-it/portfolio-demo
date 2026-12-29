@@ -13,6 +13,8 @@
 
 Секції 1–3 ідуть двома колонками на 1024+: ліворуч секція 1, праворуч 2 і 3 одна під одною.
 
+**Мови.** Текст сторінки — в `app/i18n/en.ts` і `uk.ts`; українська версія — на `/uk/about` з тими самими секціями й `id`.
+
 ## 1. Про мене — `about-intro`
 
 **Зміст.** Фото (`next/image`, `alt` «Alina Bolharova, UI/UX designer», `aspect-portrait`); `h1` «Alina Bolharova»; рядок «UI/UX Designer · Warsaw»; біо з двох абзаців (про що я проєктую і чому клієнтський досвід важливий); факти Location, Role, Languages; кнопка «Download CV ↓».

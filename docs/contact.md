@@ -8,6 +8,8 @@
 | 1 | Контакти: пошта, канали, час відповіді | `contact-intro` |
 | 2 | Форма заявки | `write` |
 
+**Мови.** Текст сторінки — в `app/i18n/en.ts` і `uk.ts`; українська версія — на `/uk/contact` з тими самими секціями й `id`.
+
 ## 1. Контакти — `contact-intro`
 
 **Зміст.** `h1` «Contact»; «Open to full-time, project and remote work. Write to me about your project.»; пошта текстом (`mailto:`, відкриває поштову програму); кнопка «Copy email» (після натискання «Copied ✓», екранний читач чує повідомлення); канали LinkedIn, Behance, Telegram (нова вкладка, «↗»); рядок «I reply the same or the next working day.»
