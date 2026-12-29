@@ -2,6 +2,7 @@ import cover from "@/assets/cases/lasunka/cover.jpg";
 import image1 from "@/assets/cases/lasunka/image-1.jpg";
 import image2 from "@/assets/cases/lasunka/image-2.jpg";
 import image3 from "@/assets/cases/lasunka/image-3.jpg";
+import bgMilk from "@/assets/cases/lasunka/bg-milk.jpg";
 import share from "@/assets/cases/lasunka/share.jpg";
 import type { Case } from "./types";
 
@@ -13,7 +14,8 @@ export const lasunka: Case = {
   cover,
   share,
   images: [image1, image2, image3],
-  scrollImages: [0],
+  scrollImages: [0, 1],
+  scrollBackgrounds: { 1: bgMilk },
   text: {
     en: {
       title: "Lasunka — website",
@@ -25,7 +27,7 @@ export const lasunka: Case = {
       shareAlt: "Lasunka — website redesign concept",
       images: [
         { alt: "A laptop screen with the whole redesigned catalog page, which can be scrolled: a title, filter chips by ice cream type, sorting and a grid of product cards with prices", caption: "The catalog page: one clear title, filters, products. Scroll the screen to see all of it." },
-        { alt: "The “We value your trust” section: a banner with Lasunka ice cream packs and two customer review cards with a slider", caption: "The trust section: product banner and customer reviews." },
+        { alt: "A laptop screen with the whole “We value your trust” section, which can be scrolled: a banner with Lasunka ice cream packs and two customer review cards", caption: "The trust section: product banner and customer reviews. Scroll the screen to see all of it." },
         { alt: "The “Production technology” section: a cut ice cream cone surrounded by its ingredients — raspberry jam, vanilla, cream, chocolate glaze, biscuit and milk", caption: "The technology section: what the ice cream is made of." },
       ],
       body: [
@@ -46,7 +48,7 @@ export const lasunka: Case = {
       shareAlt: "Lasunka — концепт редизайну сайту",
       images: [
         { alt: "Екран ноутбука з усією сторінкою каталогу, яку можна прокрутити: заголовок, чипи фільтрів за типом морозива, сортування й сітка карток товарів із цінами", caption: "Сторінка каталогу: один зрозумілий заголовок, фільтри, товари. Прокрутіть екран, щоб побачити всю сторінку." },
-        { alt: "Секція «Ми цінуємо вашу довіру»: банер з упаковками морозива Lasunka й дві картки відгуків зі слайдером", caption: "Секція довіри: банер продукту й відгуки покупців." },
+        { alt: "Екран ноутбука з усією секцією «Ми цінуємо вашу довіру», яку можна прокрутити: банер з упаковками морозива Lasunka й дві картки відгуків", caption: "Секція довіри: банер продукту й відгуки покупців. Прокрутіть екран, щоб побачити все." },
         { alt: "Секція «Технологія виготовлення»: ріжок у розрізі, навколо — інгредієнти: малиновий джем, ваніль, вершки, шоколадна глазур, печиво й молоко", caption: "Секція технології: з чого зроблене морозиво." },
       ],
       body: [

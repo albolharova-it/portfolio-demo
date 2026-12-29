@@ -32,5 +32,7 @@ export type Case = {
   images: StaticImageData[];
   /** Numbers (from 0) of the pictures that are tall screenshots: shown on a laptop screen that scrolls. */
   scrollImages?: number[];
+  /** Optional photo behind the laptop for a scrolling picture, by picture number. */
+  scrollBackgrounds?: Record<number, StaticImageData>;
   text: { en: CaseText; uk: CaseText };
 };

@@ -110,6 +110,7 @@ export default async function CasePage({ params }: PageProps<"/[lang]/cases/[slu
                       <LaptopScreen
                         src={item.images[k]}
                         alt={text.images[k].alt}
+                        background={item.scrollBackgrounds?.[k]}
                         scrollHint={labels.scrollHint}
                         zoomLabel={labels.zoom}
                         closeLabel={labels.zoomClose}

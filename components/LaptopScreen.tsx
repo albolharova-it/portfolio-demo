@@ -15,6 +15,8 @@ type LaptopScreenProps = {
   zoomLabel: string;
   /** Text of the button that closes the magnified view, e.g. «Close». */
   closeLabel: string;
+  /** Optional photo behind the laptop (from `assets/`); without it the card is flat `surface`. */
+  background?: StaticImageData;
   className?: string;
 };
 
@@ -23,39 +25,47 @@ type LaptopScreenProps = {
  * (mouse wheel, touch, or arrow keys after focusing the screen).
  * The magnifier button opens the same page at full size in a dialog.
  */
-export function LaptopScreen({ src, alt, scrollHint, zoomLabel, closeLabel, className = "" }: LaptopScreenProps) {
+export function LaptopScreen({ src, alt, scrollHint, zoomLabel, closeLabel, background, className = "" }: LaptopScreenProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   // The hint disappears as soon as the screen has been scrolled a little.
   const [scrolled, setScrolled] = useState(false);
 
   return (
-    <div className={`flex flex-col items-center gap-4 rounded-card bg-surface p-4 md:p-8 ${className}`}>
-      <div className="w-full">
-        <div className="bg-ink p-2">
-          <div className="relative">
-            {/* tabIndex makes the scroll area reachable and scrollable with the keyboard */}
-            <div
-              role="region"
-              aria-label={alt}
-              tabIndex={0}
-              onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 8)}
-              className="aspect-cover w-full overflow-y-auto overscroll-contain bg-canvas outline-accent focus-visible:outline-2 focus-visible:outline-offset-2"
-            >
-              <Image src={src} alt={alt} sizes="(min-width: 768px) 36rem, 100vw" className="block h-auto w-full" />
+    <div className={`flex flex-col items-center gap-4 ${className}`}>
+      <div className="relative w-full overflow-hidden rounded-card bg-surface p-6 md:p-8">
+        {background ? <Image src={background} alt="" fill sizes="(min-width: 768px) 36rem, 100vw" className="object-cover" /> : null}
+        {/* Laptop: lid (bezel + 16:10 screen) and a base slightly wider than the lid */}
+        <div className="relative mx-auto w-full max-w-2xl">
+          <div className="bg-ink p-2">
+            <div className="relative">
+              {/* tabIndex makes the scroll area reachable and scrollable with the keyboard */}
+              <div
+                role="region"
+                aria-label={alt}
+                tabIndex={0}
+                onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 8)}
+                // 16:10 is the standard laptop screen; it is not one of the aspect-* tokens
+                style={{ aspectRatio: "16 / 10" }}
+                className="w-full overflow-y-auto overscroll-contain bg-canvas outline-accent focus-visible:outline-2 focus-visible:outline-offset-2"
+              >
+                <Image src={src} alt={alt} sizes="(min-width: 768px) 36rem, 100vw" className="block h-auto w-full" />
+              </div>
+              <p
+                aria-hidden
+                className={`pointer-events-none absolute inset-x-0 bottom-4 mx-auto flex w-fit items-center gap-2 rounded-control bg-accent px-4 py-2 text-caption uppercase text-canvas transition-opacity ${scrolled ? "opacity-0" : "opacity-100"}`}
+              >
+                {scrollHint}
+                <svg viewBox="0 0 24 24" className="size-4 motion-safe:animate-bounce" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 5v14M6 13l6 6 6-6" />
+                </svg>
+              </p>
             </div>
-            <p
-              aria-hidden
-              className={`pointer-events-none absolute inset-x-0 bottom-4 mx-auto flex w-fit items-center gap-2 rounded-control bg-accent px-4 py-2 text-caption uppercase text-canvas transition-opacity ${scrolled ? "opacity-0" : "opacity-100"}`}
-            >
-              {scrollHint}
-              <svg viewBox="0 0 24 24" className="size-4 motion-safe:animate-bounce" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 5v14M6 13l6 6 6-6" />
-              </svg>
-            </p>
+          </div>
+          {/* Laptop base */}
+          <div aria-hidden className="-mx-4 flex h-3 justify-center bg-line">
+            <div className="h-2 w-1/4 bg-ink-muted" />
           </div>
         </div>
-        {/* Laptop base */}
-        <div aria-hidden className="h-3 w-full bg-line" />
       </div>
 
       <Button size="sm" onClick={() => dialog.current?.showModal()}>
