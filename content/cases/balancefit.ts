@@ -5,7 +5,7 @@ import image3 from "@/assets/cases/balancefit/image-3.jpg";
 import share from "@/assets/cases/balancefit/share.jpg";
 import type { Case } from "./types";
 
-/** Placeholder case: texts and pictures are drafts (see content/cases/README.md). Body paragraphs are shown in order, with image N after paragraph 1, 3 and 4. */
+/** Texts follow the Behance case (see content/cases/README.md). Body paragraphs are shown in order, with image N after paragraph 1, 3 and 4. */
 export const balancefit: Case = {
   slug: "balancefit",
   number: "02",
@@ -14,47 +14,47 @@ export const balancefit: Case = {
   share,
   images: [image1, image2, image3],
   text: {
-  en: {
-    title: "BalanceFIT — mobile app",
-    role: "UI/UX Designer (solo project: research, flows, UI, design system)",
-    type: "Concept · Solo project",
-    summary: "A fitness and nutrition app. Onboarding in 3–4 steps leads to a personal plan that people can actually follow.",
-    tags: ["UX research", "Information architecture", "User flow", "Wireframes", "UI design", "Mobile design"],
-    coverAlt: "BalanceFIT concept: three phone screens: a goal question, the personal plan with a progress ring, and a level question",
-    shareAlt: "BalanceFIT — mobile app concept: onboarding in 3–4 steps leads to a personal plan",
-    images: [
-      { alt: "Four onboarding screens: goal, about you, level and the resulting plan", caption: "Onboarding: four short questions, one plan at the end." },
-      { alt: "The plan screen with a progress ring, a list of workouts and side cards with weekly progress, streak and next workout", caption: "The plan screen: progress at a glance." },
-      { alt: "Design system: buttons, chips, a slider, a workout card, a progress ring and the type sample", caption: "The design system: components for every screen." },
-    ],
-    body: [
-      "BalanceFIT is a concept for a fitness and nutrition app. Many people download an app like this, answer twenty questions, get a generic plan and stop after a week. I wanted to see whether a shorter start and a plan that looks like it was made for one person could change that, so I took the whole project on myself, from research to the design system.",
-      "The research began with the scenarios, not the features. I wrote down why someone opens such an app: to start after a break, to keep a habit, to prepare for something. Each scenario needs a different first minute, but all of them fail on the same thing: a long questionnaire before any value is shown.",
-      "So the onboarding is four short screens: goal, a few facts about you, your level, and then the plan itself. Each screen asks one thing, the progress is always visible, and the main button stays in the same place. I drew the information architecture around the plan: it is the home screen, and workouts, nutrition and progress are one tap away from it.",
-      "The plan screen is the heart of the app. A progress ring shows the week, the list below shows what is next, and two small cards show the streak and the next workout. I kept the screens calm on purpose: a dark background, one light accent and one type family, so numbers and buttons are readable at a glance, including during a workout.",
-      "Everything is built from one design system: buttons, chips, sliders, cards and the progress ring, each with its states. It makes the project easy to extend and easy to hand over. As a concept it has no real users yet; the next step I would take is a test of the onboarding with a handful of people who have quit a fitness app before.",
-    ],
-  },
-  uk: {
-    title: "BalanceFIT — мобільний застосунок",
-    role: "UI/UX-дизайнерка (соло-проєкт: дослідження, flows, UI, дизайн-система)",
-    type: "Концепт · Соло-проєкт",
-    summary: "Застосунок для фітнесу й харчування. Онбординг у 3–4 кроки веде до персонального плану, якого справді можна дотримуватися.",
-    tags: ["UX-дослідження", "Інформаційна архітектура", "User flow", "Вайрфрейми", "UI-дизайн", "Мобільний дизайн"],
-    coverAlt: "Концепт BalanceFIT: три екрани телефона — питання про ціль, персональний план із кільцем прогресу й питання про рівень",
-    shareAlt: "BalanceFIT — концепт мобільного застосунку: онбординг у 3–4 кроки веде до персонального плану",
-    images: [
-      { alt: "Чотири екрани онбордингу: ціль, про вас, рівень і готовий план", caption: "Онбординг: чотири короткі питання, наприкінці — план." },
-      { alt: "Екран плану з кільцем прогресу, списком тренувань і бічними картками з прогресом тижня, серією та наступним тренуванням", caption: "Екран плану: прогрес одним поглядом." },
-      { alt: "Дизайн-система: кнопки, чипи, повзунок, картка тренування, кільце прогресу й зразок шрифту", caption: "Дизайн-система: компоненти для кожного екрана." },
-    ],
-    body: [
-      "BalanceFIT — концепт застосунку для фітнесу й харчування. Багато людей завантажують такий застосунок, відповідають на двадцять питань, отримують безлике планування й кидають за тиждень. Я хотіла перевірити, чи змінить це коротший старт і план, що виглядає зробленим для однієї людини, тому взяла весь проєкт на себе: від дослідження до дизайн-системи.",
-      "Дослідження я почала зі сценаріїв, а не з функцій. Записала, чому людина відкриває такий застосунок: щоб почати після перерви, підтримати звичку, підготуватися до події. Кожному сценарію потрібна своя перша хвилина, але всі вони ламаються на одному: довга анкета до того, як людина бачить якусь користь.",
-      "Тому онбординг — це чотири короткі екрани: ціль, кілька фактів про вас, рівень і сам план. Кожен екран питає про одне, прогрес завжди видно, а головна кнопка стоїть на тому самому місці. Інформаційну архітектуру я побудувала навколо плану: це головний екран, а тренування, харчування й прогрес — за одним дотиком від нього.",
-      "Екран плану — серце застосунку. Кільце прогресу показує тиждень, список нижче — що далі, а дві малі картки — серію й наступне тренування. Екрани я навмисно зробила спокійними: темний фон, один світлий акцент і одна гарнітура, щоб цифри й кнопки читалися одним поглядом, зокрема під час тренування.",
-      "Усе зібрано з однієї дизайн-системи: кнопки, чипи, повзунки, картки й кільце прогресу, кожне зі своїми станами. Завдяки цьому проєкт легко розширювати й передавати в розробку. Як концепт він ще не має справжніх користувачів; наступний крок — перевірити онбординг на кількох людях, які вже кидали фітнес-застосунок.",
-    ],
-  },
+    en: {
+      title: "BalanceFIT — mobile app",
+      role: "UI/UX Designer (solo project)",
+      type: "Concept · Solo project",
+      summary: "Onboarding in 3–4 steps leads to a personal plan.",
+      tags: ["UX research", "Competitor analysis", "User persona", "User flow", "UI design", "Mobile design"],
+      coverAlt: "A phone with the BalanceFIT start screen and a “Sign up” button, tied with white cords over a blurred gym photo",
+      shareAlt: "BalanceFIT — fitness and nutrition mobile app concept",
+      images: [
+        { alt: "A phone with a list of workout types: Pilates, Cross training, Belly, over a photo of runners and a gold card with the main task", caption: "The main task and the workout list in the app." },
+        { alt: "A user flow diagram: from start through creating an account and confirmation by email or phone to the home page and the menu sections", caption: "The user flow: from the first launch to the home page." },
+        { alt: "A phone with the home screen: a week calendar, a reminder card and a list of today's achievements", caption: "The home screen: the week, a reminder and today's goals." },
+      ],
+      body: [
+        "BalanceFIT is a concept of a fitness and nutrition mobile app for people who want to keep an active lifestyle and reach their goals. It combines online workouts, personalized meal plans and individual coaching in one place, and helps people track progress, build healthy habits and stay motivated. The main task was an intuitive app that encourages healthy habits and helps users reach fitness and weight-loss goals through personal workout plans, progress tracking, calorie monitoring and motivational support.",
+        "I started with research. I compared three fitness apps, FitXpert, PlanFit and BetterMe: what value each gives the user, where it is strong and where it lets people down. Then I described a user persona with her goals, pains and needs, so that every later decision had a real person behind it.",
+        "From that I drew the user flow. A new user creates an account, signs in by email or by phone number and confirms it with a code, and lands on the home page. From there the menu leads to the profile, results, workout plan, meal plan, bonuses, settings and support.",
+        "The key decision is a personalized onboarding. The app asks about the user's goals, fitness level and lifestyle and, based on that, generates an individual workout and nutrition plan. The home screen then shows the week, a reminder and the day's achievements, so that results come easier and motivation stays.",
+        "The design guide keeps it consistent: the BalFit logo, a rounded app icon with the letter B, the Red Rose typeface in regular weight, and a warm gold against a teal background. As a result I designed a functional and visually appealing interface that makes using the app easy and enjoyable, and the project strengthened my digital product design skills.",
+      ],
+    },
+    uk: {
+      title: "BalanceFIT — мобільний застосунок",
+      role: "UI/UX-дизайнерка (соло-проєкт)",
+      type: "Концепт · Соло-проєкт",
+      summary: "Онбординг у 3–4 кроки веде до персонального плану.",
+      tags: ["UX-дослідження", "Аналіз конкурентів", "Юзер-персона", "User flow", "UI-дизайн", "Мобільний дизайн"],
+      coverAlt: "Телефон зі стартовим екраном BalanceFIT і кнопкою «Реєстрація», обвитий білими шнурами на розмитому фото залу",
+      shareAlt: "BalanceFIT — концепт мобільного застосунку для фітнесу й харчування",
+      images: [
+        { alt: "Телефон зі списком типів тренувань — Pilates, Cross trening, Belly — на фото бігунів і золота картка з головним завданням", caption: "Головне завдання й список тренувань у застосунку." },
+        { alt: "Схема user flow: від старту через створення акаунта та підтвердження поштою чи телефоном до головної сторінки й розділів меню", caption: "User flow: від першого запуску до головної сторінки." },
+        { alt: "Телефон із головним екраном: тижневий календар, картка-нагадування й список досягнень на сьогодні", caption: "Головний екран: тиждень, нагадування й цілі на сьогодні." },
+      ],
+      body: [
+        "BalanceFIT — концепт мобільного застосунку для фітнесу й харчування для людей, які хочуть підтримувати активний спосіб життя та досягати цілей. Він обʼєднує онлайн-тренування, персональні плани харчування й індивідуальний коучинг в одному місці, допомагає відстежувати прогрес, формувати здорові звички й не втрачати мотивацію. Головне завдання — інтуїтивний застосунок, що заохочує здорові звички й допомагає досягати цілей фітнесу та схуднення через персональні плани тренувань, відстеження прогресу, підрахунок калорій і мотиваційну підтримку.",
+        "Я почала з дослідження. Порівняла три фітнес-застосунки — FitXpert, PlanFit і BetterMe: яку цінність кожен дає користувачеві, де він сильний, а де підводить. Потім описала юзер-персону з її цілями, болями й потребами, щоб за кожним наступним рішенням стояла жива людина.",
+        "Зі зібраного я накреслила user flow. Новий користувач створює акаунт, входить через пошту або номер телефону, підтверджує це кодом і потрапляє на головну сторінку. Звідти меню веде до профілю, результатів, плану тренувань, плану харчування, бонусів, налаштувань і підтримки.",
+        "Ключове рішення — персоналізований онбординг. Застосунок питає про цілі, рівень підготовки й спосіб життя та на цій основі генерує індивідуальні плани тренувань і харчування. Головний екран показує тиждень, нагадування й досягнення дня, щоб результат приходив легше, а мотивація не зникала.",
+        "Єдність тримає дизайн-гайд: логотип BalFit, заокруглена іконка застосунку з літерою B, шрифт Red Rose у звичайному накресленні й теплий золотий на бірюзовому тлі. У результаті я спроєктувала функціональний і візуально привабливий інтерфейс, яким легко й приємно користуватися, а проєкт підсилив мої навички продуктового дизайну.",
+      ],
+    },
   },
 };
