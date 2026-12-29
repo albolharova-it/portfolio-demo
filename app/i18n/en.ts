@@ -43,8 +43,6 @@ export const en = {
       tags: ["UX/UI design", "E-commerce", "Mobile apps", "Catalog → Cart → Checkout", "Figma", "Framer"],
     },
     cases: {
-      didLabel: "What I did",
-      focusLabel: "Focus: ",
       items: [
         {
           title: "Lasunka — website + app",
@@ -52,14 +50,7 @@ export const en = {
           summary: "There was no online ordering. The redesign makes an order possible in 3–4 steps.",
           contextLabel: "Problem",
           problem: "The order button was hard to find, there was too much information and no clear hierarchy.",
-          did: [
-            "UX analysis of usability and navigation",
-            "A faster, simpler ordering flow",
-            "Wireframes and high-fidelity UI",
-            "Visual style and design system",
-            "Responsive layouts and a Figma prototype",
-          ],
-          focus: ["UX research", "User flow", "Wireframes", "UI design", "Prototyping", "Design system", "Responsive design"],
+          link: "Read the Lasunka case",
         },
         {
           title: "BalanceFIT — mobile app",
@@ -68,14 +59,7 @@ export const en = {
           contextLabel: "About",
           problem:
             "A fitness and nutrition app that helps people follow personal workout programs and keep healthy habits.",
-          did: [
-            "Research of user needs and key scenarios",
-            "User flows and information architecture",
-            "Wireframes and interactive prototypes",
-            "The complete mobile UI and design system",
-            "Key screens: workouts, progress tracking, personal plans",
-          ],
-          focus: ["UX research", "Information architecture", "User flow", "Wireframes", "UI design", "Mobile design"],
+          link: "Read the BalanceFIT case",
         },
       ],
     },
@@ -146,6 +130,16 @@ export const en = {
     intro: "Open to full-time, project and remote work. Write to me about your project.",
     reply: "I reply the same or the next working day.",
     writeTitle: "Write a message",
+  },
+  casePage: {
+    back: "← Back to selected work",
+    roleLabel: "Role",
+    yearLabel: "Year",
+    tagsLabel: "Tags",
+    nextTitle: "Next case",
+    ctaTitle: "Like what you see?",
+    cta: "I’m open to full-time, project and remote work. Tell me about your project.",
+    ctaButton: "Contact me",
   },
   copy: {
     label: "Copy email",

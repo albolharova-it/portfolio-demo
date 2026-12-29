@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import photo from "@/assets/photo.jpg";
 import { Button } from "@/components/Button";
 import { getDictionary, hasLocale, localePath } from "../../i18n";
+import { buildMetadata } from "../../seo";
 import { container, navPaths } from "../../site";
 
 type TimelineEntry = { period: string; title: string; text: string };
@@ -32,11 +33,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/about">): 
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const { meta } = getDictionary(lang);
-  return {
-    title: meta.aboutTitle,
-    description: meta.aboutDescription,
-    alternates: { canonical: localePath(lang, "/about"), languages: { en: "/about", uk: "/uk/about" } },
-  };
+  return buildMetadata({ lang, path: "/about", title: meta.aboutTitle, description: meta.aboutDescription });
 }
 
 export default async function AboutPage({ params }: PageProps<"/[lang]/about">) {

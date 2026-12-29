@@ -11,3 +11,6 @@ export const contactLinks = [
 
 /** Pages of the site, in menu order (paths without a language prefix). */
 export const navPaths = { home: "/", about: "/about", contact: "/contact" } as const;
+
+/** Public address of the site: base for absolute links in previews (Open Graph). */
+export const siteUrl = "https://portfolio-demo-delta-lime.vercel.app";

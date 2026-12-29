@@ -6,16 +6,16 @@ import photo from "@/assets/photo.jpg";
 import { Button } from "@/components/Button";
 import { WorkCard } from "@/components/WorkCard";
 import { ContactForm } from "../contact-form";
+import { cases } from "@/content/cases";
 import { getDictionary, hasLocale, localePath, type Locale } from "../i18n";
 import type { Dictionary } from "../i18n/en";
+import { buildMetadata } from "../seo";
 import { container, contactLinks, email, navPaths } from "../site";
 
 type Text = Dictionary["home"];
 
-const caseBase = [
-  { number: "01", title: "Lasunka", id: "lasunka" },
-  { number: "02", title: "BalanceFIT", id: "balancefit" },
-];
+/** Short title of a case for the record and the cards: the name before « — ». */
+const shortTitle = (title: string) => title.split(" — ")[0];
 
 /** Concentric grooves of the record; drawn in the current text colour. */
 function Grooves() {
@@ -54,8 +54,14 @@ function CaseLink({ number, title, type, href }: { number: string; title: string
   );
 }
 
-function SelectedWork({ t }: { t: Text["work"] }) {
-  const cases = caseBase.map((c, i) => ({ ...c, type: t.cases[i].type, href: `#${c.id}` }));
+function SelectedWork({ lang, t }: { lang: Locale; t: Text["work"] }) {
+  const items = cases.map((c, i) => ({
+    number: c.number,
+    title: shortTitle(c.text[lang].title),
+    type: t.cases[i].type,
+    href: localePath(lang, `/cases/${c.slug}`),
+    cover: { src: c.cover.src, alt: c.text[lang].coverAlt },
+  }));
   return (
     <section aria-labelledby="work-title" className="flex w-full flex-col gap-6">
       <h2 id="work-title" className="text-caption uppercase">
@@ -64,20 +70,19 @@ function SelectedWork({ t }: { t: Text["work"] }) {
       <div className="relative aspect-square w-full max-w-md self-center overflow-hidden rounded-full bg-accent">
         <Grooves />
         <div className="absolute inset-0 grid grid-rows-3 place-items-center p-8">
-          <CaseLink {...cases[0]} />
+          <CaseLink {...items[0]} />
           <div className="flex aspect-square w-2/5 flex-col items-center justify-center gap-2 rounded-full bg-canvas text-center text-ink">
             <span className="text-body">{t.count}</span>
             <span aria-hidden="true" className="size-2 rounded-full bg-accent" />
             <span className="text-caption uppercase">{t.caption}</span>
           </div>
-          <CaseLink {...cases[1]} />
+          <CaseLink {...items[1]} />
         </div>
       </div>
-      {/* Interface previews (mentor note 2). Covers come with the Lasunka and BalanceFIT screenshots. */}
       <ul className="grid gap-4 md:grid-cols-2">
-        {cases.map((c) => (
+        {items.map((c) => (
           <li key={c.number}>
-            <WorkCard number={c.number} title={c.title} type={c.type} href={c.href} />
+            <WorkCard number={c.number} title={c.title} type={c.type} href={c.href} cover={c.cover} />
           </li>
         ))}
       </ul>
@@ -86,22 +91,22 @@ function SelectedWork({ t }: { t: Text["work"] }) {
 }
 
 function CaseStudy({
-  id,
+  lang,
+  slug,
   number,
-  labels,
   item,
 }: {
-  id: string;
+  lang: Locale;
+  slug: string;
   number: string;
-  labels: { didLabel: string; focusLabel: string };
   item: Text["cases"]["items"][number];
 }) {
-  const { title, meta, summary, contextLabel, problem, did, focus } = item;
+  const { title, meta, summary, contextLabel, problem, link } = item;
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="flex max-w-text flex-col gap-4">
+    <section id={slug} aria-labelledby={`${slug}-title`} className="flex max-w-text flex-col items-start gap-4">
       <p className="text-body">{number}</p>
       <div className="flex flex-col gap-2">
-        <h2 id={`${id}-title`} className="text-heading">
+        <h2 id={`${slug}-title`} className="text-heading">
           {title}
         </h2>
         <p className="text-caption uppercase text-ink-muted">{meta}</p>
@@ -111,30 +116,16 @@ function CaseStudy({
         <span className="text-ink-muted">{contextLabel}: </span>
         {problem}
       </p>
-      <div className="flex flex-col gap-3 border-t border-line pt-4">
-        <h3 className="text-caption uppercase text-ink-muted">{labels.didLabel}</h3>
-        <ul className="flex flex-col gap-2">
-          {did.map((d) => (
-            <li key={d} className="flex gap-3">
-              <span aria-hidden="true" className="mt-2 size-2 shrink-0 rounded-full bg-accent" />
-              {d}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <p className="text-caption uppercase text-ink-muted">
-        <span className="sr-only">{labels.focusLabel}</span>
-        {focus.join(" · ")} · Figma
-      </p>
+      <Button href={localePath(lang, `/cases/${slug}`)}>{link}</Button>
     </section>
   );
 }
 
-function Cases({ t }: { t: Text["cases"] }) {
+function Cases({ lang, t }: { lang: Locale; t: Text["cases"] }) {
   return (
     <div className={`${container} grid gap-8 py-8 md:grid-cols-2`}>
-      {caseBase.map((c, i) => (
-        <CaseStudy key={c.id} id={c.id} number={c.number} labels={t} item={t.items[i]} />
+      {cases.map((c, i) => (
+        <CaseStudy key={c.slug} lang={lang} slug={c.slug} number={c.number} item={t.items[i]} />
       ))}
     </div>
   );
@@ -252,7 +243,7 @@ function Ticker({ t }: { t: Text["ticker"] }) {
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  return { alternates: { canonical: localePath(lang, "/"), languages: { en: "/", uk: "/uk" } } };
+  return buildMetadata({ lang, path: "/" });
 }
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
@@ -271,7 +262,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <p className="text-caption text-ink-muted">{t.home.intro.subtitle}</p>
           </div>
           <div className="grid gap-4 md:flex md:flex-wrap">
-            <Button variant="primary" href="#lasunka">
+            <Button variant="primary" href={localePath(lang, "/cases/lasunka")}>
               {t.home.intro.viewCase}
             </Button>
             <Button href="#contact">{t.home.intro.contactMe}</Button>
@@ -279,12 +270,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </section>
 
         <div id="work" className="grid">
-          <SelectedWork t={t.home.work} />
+          <SelectedWork lang={lang} t={t.home.work} />
         </div>
       </div>
 
       <Ticker t={t.home.ticker} />
-      <Cases t={t.home.cases} />
+      <Cases lang={lang} t={t.home.cases} />
       <HowIWork t={t.home.process} />
       <About lang={lang} t={t.home.about} />
       <Contact lang={lang} t={t.home.contact} form={t.form} />

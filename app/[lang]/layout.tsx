@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { mate } from "../fonts";
 import { getDictionary, hasLocale, locales } from "../i18n";
+import { siteUrl } from "../site";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -15,6 +16,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   if (!hasLocale(lang)) return {};
   const { meta } = getDictionary(lang);
   return {
+    metadataBase: new URL(siteUrl),
     title: { default: meta.title, template: `%s — ${getDictionary(lang).common.name}` },
     description: meta.description,
   };

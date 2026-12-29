@@ -2,18 +2,15 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CopyButton } from "@/components/CopyButton";
 import { ContactForm } from "../../contact-form";
-import { getDictionary, hasLocale, localePath } from "../../i18n";
+import { getDictionary, hasLocale } from "../../i18n";
+import { buildMetadata } from "../../seo";
 import { container, contactLinks, email } from "../../site";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/contact">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const { meta } = getDictionary(lang);
-  return {
-    title: meta.contactTitle,
-    description: meta.contactDescription,
-    alternates: { canonical: localePath(lang, "/contact"), languages: { en: "/contact", uk: "/uk/contact" } },
-  };
+  return buildMetadata({ lang, path: "/contact", title: meta.contactTitle, description: meta.contactDescription });
 }
 
 export default async function ContactPage({ params }: PageProps<"/[lang]/contact">) {
