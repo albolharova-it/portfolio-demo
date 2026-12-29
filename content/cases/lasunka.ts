@@ -20,12 +20,12 @@ export const lasunka: Case = {
       type: "Concept redesign",
       summary: "There was no online ordering. The redesign makes an order possible in 3–4 steps.",
       tags: ["UI/UX", "Website", "Desktop design", "UI kit", "Figma"],
-      coverAlt: "The redesigned Lasunka home page on a laptop on a wooden table: two raspberry ice cream cones and an order button",
+      coverAlt: "The redesigned Lasunka home page: the menu, the headline “Lasunka — maker of happiness”, two raspberry ice cream cones and an order button",
       shareAlt: "Lasunka — website redesign concept",
       images: [
-        { alt: "A laptop showing the redesigned product catalog page with a title, filter chips and a product card", caption: "The catalog page: one clear title, filters, products." },
-        { alt: "A laptop on a dark berry background showing a banner with Lasunka ice cream packs and the text “We value your trust”", caption: "A banner section of the redesigned website." },
-        { alt: "UI kit: the navigation bar, filter chips, two brand colours, three Inter text styles and the footer with the hotline number", caption: "The UI kit: navigation, chips, colours, type and footer." },
+        { alt: "The redesigned catalog page: a title, filter chips by ice cream type, sorting and a grid of product cards with prices", caption: "The catalog page: one clear title, filters, products." },
+        { alt: "The “We value your trust” section: a banner with Lasunka ice cream packs and two customer review cards with a slider", caption: "The trust section: product banner and customer reviews." },
+        { alt: "The “Production technology” section: a cut ice cream cone surrounded by its ingredients — raspberry jam, vanilla, cream, chocolate glaze, biscuit and milk", caption: "The technology section: what the ice cream is made of." },
       ],
       body: [
         "Lasunka is an ice cream brand, and its website is where many people first meet it. In this project I developed a redesign concept for the website. My goal was a modern, vibrant and emotional digital experience that reflects the character of the brand and makes people want to try the product.",
@@ -41,12 +41,12 @@ export const lasunka: Case = {
       type: "Концептуальний редизайн",
       summary: "Онлайн-замовлення не було. Редизайн дає змогу оформити замовлення за 3–4 кроки.",
       tags: ["UI/UX", "Сайт", "Дизайн для десктопа", "UI-кіт", "Figma"],
-      coverAlt: "Редизайн головної сторінки Lasunka на ноутбуці на дерев’яному столі: два ріжки з малиновим морозивом і кнопка замовлення",
+      coverAlt: "Редизайн головної сторінки Lasunka: меню, заголовок «Ласунка — виробник щастя», два ріжки з малиновим морозивом і кнопка замовлення",
       shareAlt: "Lasunka — концепт редизайну сайту",
       images: [
-        { alt: "Ноутбук із редизайном сторінки каталогу: заголовок, чипи фільтрів і картка товару", caption: "Сторінка каталогу: один зрозумілий заголовок, фільтри, товари." },
-        { alt: "Ноутбук на темному ягідному тлі з банером упаковок морозива Lasunka й написом «Ми цінуємо вашу довіру»", caption: "Банерна секція редизайну сайту." },
-        { alt: "UI-кіт: панель навігації, чипи фільтрів, два фірмові кольори, три стилі тексту Inter і футер із номером гарячої лінії", caption: "UI-кіт: навігація, чипи, кольори, шрифт і футер." },
+        { alt: "Редизайн сторінки каталогу: заголовок, чипи фільтрів за типом морозива, сортування й сітка карток товарів із цінами", caption: "Сторінка каталогу: один зрозумілий заголовок, фільтри, товари." },
+        { alt: "Секція «Ми цінуємо вашу довіру»: банер з упаковками морозива Lasunka й дві картки відгуків зі слайдером", caption: "Секція довіри: банер продукту й відгуки покупців." },
+        { alt: "Секція «Технологія виготовлення»: ріжок у розрізі, навколо — інгредієнти: малиновий джем, ваніль, вершки, шоколадна глазур, печиво й молоко", caption: "Секція технології: з чого зроблене морозиво." },
       ],
       body: [
         "Lasunka — бренд морозива, і сайт — це місце, де багато людей знайомляться з ним уперше. У цьому проєкті я розробила концепт редизайну сайту. Моя мета — сучасний, яскравий і емоційний цифровий досвід, який передає характер бренду й змушує захотіти спробувати продукт.",
