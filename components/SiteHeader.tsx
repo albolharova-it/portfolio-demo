@@ -12,7 +12,7 @@ import { MenuButton, Nav } from "./Nav";
 /**
  * Site header shared by all pages: name, navigation, language switch and the CV button.
  * The current page comes from the address. Below `lg` the navigation and CV button sit behind a menu button;
- * the language switch stays in the top row.
+ * the language button stays next to the name on every width.
  */
 export function SiteHeader({ lang, text }: { lang: Locale; text: Dictionary["common"] }) {
   const pathname = usePathname();
@@ -42,28 +42,30 @@ export function SiteHeader({ lang, text }: { lang: Locale; text: Dictionary["com
 
   return (
     <header id="top" className={`${container} flex flex-wrap items-center gap-x-3 gap-y-4 py-6 md:gap-x-6`}>
-      <Link
-        href={localePath(lang, "/")}
-        onClick={close}
-        className="order-1 mr-auto rounded-control text-lead outline-accent focus-visible:outline-2 focus-visible:outline-offset-2"
-      >
-        {text.name}
-      </Link>
-      <Link
-        href={localePath(otherLang, page)}
-        hrefLang={text.switchLang}
-        lang={text.switchLang}
-        aria-label={text.switchTo}
-        onClick={close}
-        className={
-          "order-2 inline-flex items-center justify-center rounded-control border border-ink-muted px-3 py-3 " +
-          "text-body uppercase text-accent transition-colors hover:border-accent hover:bg-accent hover:text-canvas " +
-          "outline-accent focus-visible:outline-2 focus-visible:outline-offset-2 lg:order-4"
-        }
-      >
-        {text.switchShort}
-      </Link>
-      <div ref={buttonWrap} className="order-3 lg:hidden">
+      <div className="order-1 mr-auto flex items-center gap-3 md:gap-4">
+        <Link
+          href={localePath(lang, "/")}
+          onClick={close}
+          className="rounded-control text-lead outline-accent focus-visible:outline-2 focus-visible:outline-offset-2"
+        >
+          {text.name}
+        </Link>
+        <Link
+          href={localePath(otherLang, page)}
+          hrefLang={text.switchLang}
+          lang={text.switchLang}
+          aria-label={text.switchTo}
+          onClick={close}
+          className={
+            "inline-flex items-center justify-center rounded-control border border-ink-muted px-3 py-3 " +
+            "text-body uppercase text-accent transition-colors hover:border-accent hover:bg-accent hover:text-canvas " +
+            "outline-accent focus-visible:outline-2 focus-visible:outline-offset-2"
+          }
+        >
+          {text.switchShort}
+        </Link>
+      </div>
+      <div ref={buttonWrap} className="order-2 lg:hidden">
         <MenuButton
           open={open}
           controls={panelId}
@@ -74,7 +76,7 @@ export function SiteHeader({ lang, text }: { lang: Locale; text: Dictionary["com
       </div>
       <div
         id={panelId}
-        className={`${open ? "flex" : "hidden"} order-5 w-full flex-col items-start gap-4 lg:order-3 lg:flex lg:w-auto lg:flex-row lg:items-center lg:gap-6`}
+        className={`${open ? "flex" : "hidden"} order-3 w-full flex-col items-start gap-4 lg:order-3 lg:flex lg:w-auto lg:flex-row lg:items-center lg:gap-6`}
       >
         <Nav items={items} current={localePath(lang, page)} label={text.mainNavLabel} stacked onNavigate={close} />
         <Button size="sm" href="/cv.pdf" download>
