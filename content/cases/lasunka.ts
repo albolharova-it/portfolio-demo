@@ -20,7 +20,7 @@ export const lasunka: Case = {
       type: "Concept redesign",
       summary: "There was no online ordering. The redesign makes an order possible in 3–4 steps.",
       tags: ["UI/UX", "Website", "Desktop design", "UI kit", "Figma"],
-      coverAlt: "A laptop on a white background showing the redesigned Lasunka home page: the menu, the headline “Lasunka — maker of happiness”, two raspberry ice cream cones and an order button",
+      coverAlt: "A laptop on a raspberry jam background showing the redesigned Lasunka home page: the menu, the headline “Lasunka — maker of happiness”, two raspberry ice cream cones and an order button",
       shareAlt: "Lasunka — website redesign concept",
       images: [
         { alt: "The redesigned catalog page: a title, filter chips by ice cream type, sorting and a grid of product cards with prices", caption: "The catalog page: one clear title, filters, products." },
@@ -41,7 +41,7 @@ export const lasunka: Case = {
       type: "Концептуальний редизайн",
       summary: "Онлайн-замовлення не було. Редизайн дає змогу оформити замовлення за 3–4 кроки.",
       tags: ["UI/UX", "Сайт", "Дизайн для десктопа", "UI-кіт", "Figma"],
-      coverAlt: "Ноутбук на білому тлі з редизайном головної сторінки Lasunka: меню, заголовок «Ласунка — виробник щастя», два ріжки з малиновим морозивом і кнопка замовлення",
+      coverAlt: "Ноутбук на тлі малинового джему з редизайном головної сторінки Lasunka: меню, заголовок «Ласунка — виробник щастя», два ріжки з малиновим морозивом і кнопка замовлення",
       shareAlt: "Lasunka — концепт редизайну сайту",
       images: [
         { alt: "Редизайн сторінки каталогу: заголовок, чипи фільтрів за типом морозива, сортування й сітка карток товарів із цінами", caption: "Сторінка каталогу: один зрозумілий заголовок, фільтри, товари." },
